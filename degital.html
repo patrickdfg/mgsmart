@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디지털배움터 전체화면 | 문경시청 공무원 AI·디지털 교육</title>
+<meta name="description" content="경상북도 AI·디지털배움터 수업 예약·홍보 안내·주요 커리큘럼 화면을 전체화면으로 보는 페이지.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316324f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%EB%AC%B8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="degital-page">
+<header class="degital-bar" role="banner">
+  <nav class="bar-left" aria-label="수업 화면 이동">
+    <a class="is-back" href="index.html">← 문경시청 수업 화면으로</a>
+    <a href="index.html" class="hide-sm">수업 안내</a>
+    <a href="privacy.html" class="hide-sm">1. 개인정보 변환기</a>
+    <a href="lesson.html" class="hide-sm">실습·워크북</a>
+    <a href="degital.html" class="is-current hide-sm" aria-current="page">디지털배움터 전체화면</a>
+  </nav>
+  <div class="bar-right">
+    <button type="button" id="fullscreenBtn" title="브라우저 전체화면으로 보기">⛶ 전체화면</button>
+    <a href="https://patrickdfg.github.io/degital/" target="_blank" rel="noopener noreferrer">새 창으로 열기 ↗</a>
+  </div>
+</header>
+
+<div class="frame-wrap">
+  <div class="frame-loading" id="frameLoading">
+    <div>
+      <strong>경상북도 AI·디지털배움터</strong> 화면을 불러오는 중입니다…<br>
+      화면이 보이지 않으면 오른쪽 위 <strong>새 창으로 열기 ↗</strong>를 눌러 주세요.
+    </div>
+  </div>
+  <iframe id="degitalFrame"
+          src="https://patrickdfg.github.io/degital/"
+          title="경상북도 AI·디지털배움터 — 수업 예약·홍보 안내·주요 커리큘럼"
+          allow="clipboard-write; fullscreen"
+          referrerpolicy="no-referrer-when-downgrade"
+          loading="eager"></iframe>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

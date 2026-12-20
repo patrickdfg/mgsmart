@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습·워크북 | 문경시청 공무원 AI·디지털 교육</title>
+<meta name="description" content="바이브 코딩 1차시 상세 교안 및 워크북 — 문경시청 30대 실무 공무원 15명 내외 대상, 기본 개념·R-C-T 프롬프트·실전 실습 1~5·8주 커리큘럼.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316324f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%EB%AC%B8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">문</span>
+      <span class="brand-text">
+        <span class="brand-org">경상북도 AI·디지털배움터</span>
+        <span class="brand-name">문경시청 공무원 AI·디지털 교육</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="index.html">수업 안내</a>
+      <a href="privacy.html">1. 개인정보 변환기</a>
+      <a href="lesson.html" class="is-active">실습·워크북</a>
+      <a href="degital.html" class="nav-external">디지털배움터 전체화면</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lesson-hero">
+    <div class="wrap">
+      <div class="lesson-hero-card">
+        <p class="eyebrow">바이브 코딩 1차시 · 상세 교안 및 워크북</p>
+        <h1>바이브 코딩 — 기본 개념과 ChatGPT</h1>
+        <p>
+          코딩 문법 없이 말로 업무 문서를 정리하고, 데이터를 다루고, 내부용 웹 도구까지 만드는 2시간 실습 교안입니다.
+          원본 교안(바이브 코딩 1차시 상세 교안·실무 자동화 커리큘럼)을 <strong>30대 실무 공무원 눈높이</strong>에 맞춰 압축·재구성했습니다.
+        </p>
+        <div class="lesson-meta">
+          <span>2026. 12. 21.(월) 13:00~15:00</span>
+          <span>문경시청 정보화교육장</span>
+          <span>문경시청 30대 실무 공무원 15명 내외</span>
+          <span>과정: 바이브 코딩(기본 개념과 ChatGPT)</span>
+          <span>2시간 · 120분</span>
+        </div>
+        <div class="btn-row no-print" style="margin-top:18px">
+          <a class="btn btn-primary btn-sm" href="index.html">← 수업 안내로</a>
+          <a class="btn btn-outline btn-sm" href="privacy.html">1. 개인정보 변환기 열기</a>
+          <button type="button" class="btn btn-outline btn-sm" data-print>이 교안 인쇄하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lesson-layout">
+    <!-- 목차 -->
+    <nav class="toc no-print" aria-label="교안 목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#overview">수업 개요 · 오늘의 목표</a></li>
+        <li><a href="#concept">1. 바이브 코딩이란?</a></li>
+        <li><a href="#setup">2. 도구 세팅 (5분 압축)</a></li>
+        <li><a href="#prompt">3. 프롬프트 3요소 R-C-T</a></li>
+        <li><a href="#workbook">4. 실전 워크북 (실습 0~5)</a></li>
+        <li><a href="#safety">5. 검수 3원칙 · 보안 수칙</a></li>
+        <li><a href="#faq">6. 자주 묻는 질문</a></li>
+        <li><a href="#checklist">7. 셀프 체크리스트</a></li>
+        <li><a href="#curriculum">8. 8주 실무 자동화 커리큘럼</a></li>
+        <li><a href="#teacher">9. 진행 메모 (강사용)</a></li>
+      </ol>
+    </nav>
+
+    <div class="lesson-content">
+      <!-- 개요 -->
+      <section class="doc-section" id="overview">
+        <h2><span class="num">00</span>수업 개요 · 오늘의 목표</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tbody>
+              <tr><th scope="row" style="width:110px">일시</th><td>2026년 12월 21일(월) 13:00~15:00 (2시간)</td></tr>
+              <tr><th scope="row">장소</th><td>문경시청 정보화교육장</td></tr>
+              <tr><th scope="row">대상</th><td>문경시청 30대 실무 공무원 15명 내외</td></tr>
+              <tr><th scope="row">과정</th><td>바이브 코딩 과정 — 기본 개념과 ChatGPT</td></tr>
+              <tr><th scope="row">준비물</th><td>노트북 또는 PC, 인터넷, ChatGPT 계정(무료 버전 가능)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>오늘 2시간이 끝나면 아래 세 가지를 직접 할 수 있게 됩니다.</p>
+        <div class="rct-grid">
+          <article class="rct-card">
+            <div class="rct-letter" aria-hidden="true">1</div>
+            <h3>안전하게 넣기</h3>
+            <p>개인정보 변환기로 이름·연락처·주민번호를 가명 처리한 뒤 AI에 넣고, 답변을 원래 값으로 되돌린다.</p>
+          </article>
+          <article class="rct-card">
+            <div class="rct-letter" aria-hidden="true">2</div>
+            <h3>실무에 시키기</h3>
+            <p>R-C-T로 지시해 기안문 초안, 보고용 요약, 회의록 액션아이템, 민원 CSV 분류·집계를 뽑는다.</p>
+          </article>
+          <article class="rct-card">
+            <div class="rct-letter" aria-hidden="true">3</div>
+            <h3>도구로 만들기</h3>
+            <p>체크리스트·안내 페이지 같은 내부용 웹 도구를 HTML 한 파일로 말로 만들어 브라우저에서 연다.</p>
+          </article>
+        </div>
+        <div class="doc-callout green">
+          <p><strong>30대 실무 공무원을 위한 관점</strong> — 스마트폰·ChatGPT 기초 설명은 5분으로 압축합니다. 이미 회의록, 공문, 민원 대장, 엑셀을 매일 다루는 분들이므로 <strong>내일 출근해서 바로 쓸 수 있는 실전 예시</strong> 중심으로 진행합니다.</p>
+        </div>
+      </section>
+
+      <!-- 개념 -->
+      <section class="doc-section" id="concept">
+        <h2><span class="num">01</span>바이브 코딩이란?</h2>
+        <p>
+          과거의 프로그래밍은 '파이썬', '자바', 'C언어' 같은 컴퓨터의 언어를 사람이 어렵게 배워 기계에게 명령을 내리는 일이었습니다.
+          괄호 하나, 쉼표 하나만 빠져도 프로그램이 멈췄습니다.
+          그러나 거대 언어 모델(LLM)과 생성형 AI의 발전은 이 패러다임을 바꿨습니다.
+        </p>
+        <div class="doc-callout">
+          <p><strong>바이브 코딩(Vibe Coding)</strong> — 코드의 문법을 몰라도, 사람의 자연어로 내가 원하는 프로그램의 '느낌(Vibe)'과 '의도'를 AI에게 설명하면 AI가 대신 코드를 작성하고 실행까지 해 주는 개발 방식입니다.</p>
+        </div>
+        <ul>
+          <li><strong>자연어가 곧 프로그래밍 언어</strong> — 우리가 매일 쓰는 한국어가 가장 강력한 프로그래밍 언어입니다.</li>
+          <li><strong>결과 중심의 사고</strong> — '어떻게 구현할 것인가(How)'는 AI에게 맡기고, 나는 '무엇을 만들 것인가(What)'에 집중합니다.</li>
+          <li><strong>진입 장벽 제로</strong> — 문법 에러로 스트레스 받지 않고, 논리와 기획력만 있으면 누구나 자기 업무 도구를 만들 수 있습니다.</li>
+        </ul>
+        <p>
+          시청 실무에서 바이브 코딩은 거창한 '앱 개발'이 아니라, <strong>매주 반복되는 문서·표·안내 작업을 대화 한 번으로 줄이는 기술</strong>로 이해하면 쉽습니다.
+          예를 들어 "이 회의 메모를 할 일 표로 바꿔 줘", "이 민원 CSV를 유형별로 나눠 줘", "이 체크리스트를 화면으로 만들어 줘"가 모두 바이브 코딩입니다.
+        </p>
+      </section>
+
+      <!-- 도구 세팅 -->
+      <section class="doc-section" id="setup">
+        <h2><span class="num">02</span>도구 세팅 — 5분 압축</h2>
+        <h3>2.1 AI 모델 한눈에 비교</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">비교 항목</th><th scope="col">ChatGPT (OpenAI)</th><th scope="col">Claude (Anthropic)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>주요 특징</strong></td><td>다재다능, 방대한 플러그인, 데이터 분석 기능 강력</td><td>뛰어난 한국어 뉘앙스 이해, 긴 문맥 기억, 자연스러운 글쓰기</td></tr>
+              <tr><td><strong>업무 활용도</strong></td><td>엑셀·CSV 데이터 분석, 파이썬 코드 실행, 이미지 생성</td><td>긴 문서 요약, 복잡한 기획서·공문 초안 작성</td></tr>
+              <tr><td><strong>코드 생성</strong></td><td>매우 우수 (범용적)</td><td>매우 우수 (에러 수정·리팩터링에 강점)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px">오늘 수업은 <strong>ChatGPT</strong>를 중심으로 진행합니다. Claude도 같은 방식으로 쓸 수 있습니다.</p>
+
+        <h3>2.2 ChatGPT 기본 사용 — 5분 체크</h3>
+        <ol>
+          <li><strong>로그인</strong> — chatgpt.com 접속 또는 데스크톱 앱 설치 후 구글 계정 등으로 로그인합니다. 무료 버전으로도 실습 대부분이 가능합니다.</li>
+          <li><strong>새 대화</strong> — 왼쪽 위 '새 채팅'을 누르고, 작업마다 새 대화를 여는 것이 좋습니다(앞 대화 내용이 섞이지 않게).</li>
+          <li><strong>파일 첨부</strong> — 입력창 왼쪽 클립(📎) 아이콘으로 엑셀·CSV·문서·사진을 올립니다.</li>
+          <li><strong>결과 복사</strong> — 답변 오른쪽의 복사 버튼이나 코드 블록 위의 'Copy code' 버튼을 씁니다.</li>
+          <li><strong>음성·길게 말하기</strong> — 입력창의 마이크 아이콘으로 말로 지시할 수 있습니다. 단, 말이 섞이지 않게 끝까지 말한 뒤 AI가 답하게 합니다.</li>
+        </ol>
+
+        <h3>2.3 그다음 도구 — Cursor AI (오늘은 소개만)</h3>
+        <p>Cursor AI는 VS Code 기반의 편집기로, 내부에 ChatGPT·Claude가 들어 있어 폴더 단위 업무 자동화(예: 엑셀 명단으로 수료증 수십 장 만들기)에 강합니다. 오늘은 개념만 짚고, 다음 차시 실습에서 설치를 돕습니다.</p>
+        <div class="doc-callout">
+          <p><strong>설치 순서(다음 차시 참고)</strong> ① Cursor 공식 홈페이지에서 설치 파일 다운로드 → ② 기본 설정으로 설치 → ③ 우측 상단 Sign In으로 로그인 → ④ Ctrl+L(Cmd+L)로 채팅창 열기 → ⑤ 모델 선택(gpt-4o 또는 claude-3.5-sonnet 등).</p>
+        </div>
+      </section>
+
+      <!-- 프롬프트 -->
+      <section class="doc-section" id="prompt">
+        <h2><span class="num">03</span>프롬프트 3요소, R-C-T</h2>
+        <p>AI는 눈치가 없습니다. 명확하고 구조화된 지시를 내리지 않으면 엉뚱한 결과물을 내놓습니다. 프롬프트를 쓸 때는 항상 아래 세 가지를 확인하세요.</p>
+        <div class="rct-grid">
+          <article class="rct-card">
+            <div class="rct-letter" aria-hidden="true">R</div>
+            <h3>Role · 역할 부여</h3>
+            <p>AI에게 전문가 페르소나를 씌웁니다.</p>
+            <div class="rct-eg">예: "너는 지방자치단체 공문서 작성 10년 차 주무관이야."</div>
+          </article>
+          <article class="rct-card">
+            <div class="rct-letter" aria-hidden="true">C</div>
+            <h3>Context · 맥락 설명</h3>
+            <p>왜 필요한지, 현재 상황은 어떤지 배경을 설명합니다.</p>
+            <div class="rct-eg">예: "문경시청 ○○과에서 관내 단체에 프로그램 모집 안내를 보내려고 해."</div>
+          </article>
+          <article class="rct-card">
+            <div class="rct-letter" aria-hidden="true">T</div>
+            <h3>Task · 명확한 지시</h3>
+            <p>무엇을, 어떤 형식으로 받을지 구체적으로 지시합니다.</p>
+            <div class="rct-eg">예: "기안문 형식으로 초안을 쓰고, 확인할 점 3가지를 체크리스트로 붙여 줘."</div>
+          </article>
+        </div>
+
+        <h3>잘못된 프롬프트 vs 잘 작성된 프롬프트</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th class="is-bad" scope="col">피하기 — 초보자의 프롬프트</th><th class="is-good" scope="col">이렇게 — 실무 바이브 코더의 프롬프트</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="is-bad">공지사항 글 좀 써줘. 주제는 겨울방학.</td>
+                <td class="is-good">당신은 지방자치단체 홍보 담당자입니다. 주민에게 안내할 '2027년 겨울방학 청소년 프로그램 참가자 모집' 안내문을 작성해 주세요. 어조는 정중하면서도 쉽게, 서론/본론/결론으로 나누고 신청 방법은 [ ]로 표시해 주세요.</td>
+              </tr>
+              <tr>
+                <td class="is-bad">엑셀 합치는 프로그램 만들어줘.</td>
+                <td class="is-good">너는 데이터 자동화 전문가야. 첨부한 3개 엑셀 파일은 구조가 같은 부서별 1월 실적이야. 하나의 표로 합치고 부서별 합계표를 만들어 새 엑셀 파일로 내려받게 해 줘.</td>
+              </tr>
+              <tr>
+                <td class="is-bad">이거 에러나는데 왜 이래?</td>
+                <td class="is-good">방금 준 코드를 실행했더니 터미널에서 아래 오류가 발생했어. 원인과 해결 방법을 초보자도 따라 할 수 있게 1·2·3 순서로 알려 주고, 수정된 코드 전체를 다시 보여 줘.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>실무용 R-C-T 한 줄 템플릿</h3>
+        <pre class="prompt-text" id="l-rct-template">너는 [역할: 예) 지방자치단체 공문서 작성 10년 차 주무관]이야.
+[맥락: 예) 문경시청 ○○과에서 관내 단체에 겨울방학 프로그램 모집 안내를 보내려고 해. 대상은 초등학생 학부모야.]
+[지시: 예) 기안문 형식으로 초안을 쓰고, 본문은 항목형으로 간결하게. 확정되지 않은 날짜·기관명은 [ ]로 표시하고, 마지막에 담당자가 확인할 점 3가지를 붙여 줘.]</pre>
+      </section>
+
+      <!-- 워크북 -->
+      <section class="doc-section" id="workbook">
+        <h2><span class="num">04</span>실전 워크북 (실습 0~5)</h2>
+        <p>아래 회색 박스의 프롬프트를 복사해 ChatGPT에 붙여넣고 결과를 확인해 보세요. 실제 실습 전에 <strong>실습 0(개인정보 변환기)</strong>을 먼저 합니다.</p>
+        <div class="notice">
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <div><strong>실무 보안 팁</strong> — 내부 문서·비공개 민원인의 개인정보는 그대로 붙여 넣지 말고 가명·더미 데이터로 실습하세요.</div>
+        </div>
+
+        <!-- 실습 0 -->
+        <div class="practice" id="practice-0">
+          <div class="practice-head">
+            <h4>실습 0. 개인정보 변환기로 안전하게 시작하기</h4>
+            <a class="btn btn-primary btn-sm no-print" href="privacy.html">개인정보 변환기 열기 →</a>
+          </div>
+          <p class="practice-goal">🎯 목표: 내 업무 데이터를 AI에 넣기 전에 가명 치환하고, AI 답변을 다시 원래 값으로 원복하는 흐름을 익힙니다.</p>
+          <ol>
+            <li><a class="inline-link" href="privacy.html">개인정보 변환기</a>를 열고 <strong>[샘플 민원문 넣기]</strong>를 누릅니다. (입력값은 서버로 전송되지 않습니다.)</li>
+            <li>탐지 결과 배지(이름·연락처·주민번호·이메일·계좌·주소)를 확인하고 <strong>[변환 결과 복사]</strong>를 누릅니다.</li>
+            <li>복사한 가명 치환문을 ChatGPT에 붙여넣고 "이 민원에 대한 답변 초안을 써 줘"라고 요청합니다.</li>
+            <li>ChatGPT 답변을 그대로 복사해 변환기의 <strong>[AI 답변 원복하기]</strong> 칸에 붙여넣고 <strong>[AI 결과 원복하기]</strong>를 누르면 원래 이름·연락처로 되돌아옵니다.</li>
+          </ol>
+          <div class="doc-callout green">
+            <p><strong>왜 1번인가요?</strong> 실무 데이터에는 이름·연락처·주민번호가 섞여 있습니다. 이 도구를 먼저 익혀 두면 오늘의 모든 실습을 안심하고 실제 업무에 가깝게 해 볼 수 있습니다.</p>
+          </div>
+
+          <h4 id="build" style="margin-top:18px;scroll-margin-top:90px">직접 만들어 보기: 개인정보 변환기 바이브 코딩 프롬프트</h4>
+          <p>지금 연 변환기와 똑같은 도구를 ChatGPT에 프롬프트 하나로 요청해 직접 만들 수 있습니다. <strong>1단계(기본 만들기) → 2단계(업그레이드: 원복 기능·엑셀/CSV 업로드)</strong> 순서로 붙여넣어 보세요.</p>
+
+          <div class="prompt-head" style="margin-top:10px">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">1단계 · 기본 만들기 (완성형 단일 HTML)</span>
+              <strong style="font-size:14.5px">개인정보 변환기 제작 프롬프트</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="l-p-build-main">프롬프트 복사</button>
+          </div>
+          <pre class="prompt-text" id="l-p-build-main">너는 시니어 프론트엔드 개발자야. 나는 코딩을 전혀 모르는 30대 실무 공무원이고, ChatGPT에 붙여넣어 바로 쓸 수 있는 "개인정보 변환기" 웹 페이지 1개를 만들고 싶어.
+
+[결과물] HTML·CSS·JavaScript를 모두 한 파일에 넣은 privacy.html 1개. 더블클릭하면 브라우저에서 바로 열리고, 서버·인터넷 연결 없이 동작할 것.
+
+[핵심 원칙]
+- 입력한 글은 절대 서버로 전송하지 마. 모든 처리는 브라우저 안에서만 해.
+- 화면 맨 위에 "이 페이지의 입력값은 서버로 전송되지 않습니다" 안내를 눈에 띄게 넣어.
+
+[자동 탐지 항목] 체크박스로 켜고 끌 수 있게
+1. 주민등록번호 (예: 900101-1234567)
+2. 휴대전화·일반전화 (010-1234-5678, 054-550-1234)
+3. 이메일 (hong@example.com)
+4. 계좌번호·카드번호
+5. 성명: "민원인: 홍길동", "김영희 주무관", "홍길동 민원인" 같은 문맥 패턴 + 직접 입력한 이름 목록(쉼표 구분)
+6. 도로명·지번 주소
+
+[변환 모드] 라디오 버튼 2가지
+- 가명 치환: [민원인_1], [연락처_1], [주민번호_1], [이메일_1], [계좌_1], [주소_1]처럼 번호를 붙여 바꾸고, 같은 값은 같은 번호로 통일
+- 마스킹: 홍*동, 010-****-5678, 900101-1******, h***@example.com, 문경시 ***처럼 일부만 가림
+
+[기능]
+- [샘플 민원문 넣기] 버튼: 가상의 이름·전화·주민번호·이메일·계좌·주소가 들어간 더미 민원문을 입력창에 바로 채우고 변환까지 실행
+- [변환하기] 버튼과 탐지 결과 배지(예: 이름 2 · 연락처 2 · 주민번호 1 · 이메일 1)
+- [변환 결과 복사] 버튼
+- [AI 결과 원복하기]: 가명 치환표를 이용해, AI가 [민원인_1] 같은 표시를 그대로 둔 답변을 붙여넣으면 원래 값으로 되돌리기
+- [초기화] 버튼
+- 치환표는 새로고침하거나 탭을 닫으면 사라지게 하고, 어디에도 저장하지 마.
+
+[디자인]
+- 흰 배경, 짙은 네이비(#16324f) 포인트, 넉넉한 여백의 깔끔한 공공기관 업무 도구 스타일
+- 다크 네온·유리 질감·과한 그라데이션 금지
+- 스마트폰(390px)에서도 보기 좋게
+
+[마무리] 코드 전체를 하나의 코드 블록으로 주고, 저장·실행 방법을 1~3번으로 짧게 알려 줘.</pre>
+
+          <div class="prompt-head" style="margin-top:18px">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">2단계 · 업그레이드 (원복 보강 · 엑셀/CSV 업로드)</span>
+              <strong style="font-size:14.5px">확장 프롬프트</strong>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="l-p-build-upgrade">확장 프롬프트 복사</button>
+          </div>
+          <pre class="prompt-text" id="l-p-build-upgrade">방금 만든 개인정보 변환기 HTML 파일을 아래 기능으로 업그레이드해 줘. 수정된 HTML 파일 전체를 하나의 코드 블록으로 다시 출력해 줘.
+
+1. 원복 기능 보강: AI 답변이 [민원인_1] 표시 주변의 공백이나 줄바꿈을 조금 바꿔도 원복되게 하고, 원복한 개수를 알려 줘.
+2. 엑셀/CSV 업로드: .csv 파일을 끌어다 놓거나 선택하면 표의 모든 행에서 개인정보를 한 번에 탐지·치환하고, 결과를 CSV 파일로 내려받게 해 줘. (xlsx는 라이브러리 없이 지원이 어려우면 CSV만 지원한다고 안내해 줘.)
+3. 결과 표 미리보기: 원본 값과 치환된 값이 나란히 보이는 표를 띄우고, 행별로 바뀐 개수를 표시해 줘.
+4. 변환 기록은 화면에만 남기고, 서버나 localStorage에는 절대 저장하지 마.
+5. 기존의 밝고 단정한 공공기관 스타일, "이 페이지의 입력값은 서버로 전송되지 않습니다" 안내, 스마트폰 대응은 그대로 유지해 줘.</pre>
+          <p class="practice-tip">💡 팁: ChatGPT가 준 코드는 메모장에 붙여넣고 <strong>privacy.html</strong>로 저장한 뒤 더블클릭하면 바로 열립니다.</p>
+        </div>
+
+        <!-- 실습 1 -->
+        <div class="practice" id="practice-1">
+          <div class="practice-head">
+            <h4>실습 1. 내 업무에 맞는 가짜(Mock) 데이터 생성하기</h4>
+            <button type="button" class="copy-btn" data-copy-target="l-p1">복사</button>
+          </div>
+          <p class="practice-goal">🎯 목표: 다음 실습에 쓸 가상의 '민원 접수 대장' 데이터를 AI로 순식간에 만듭니다. 실제 개인정보는 넣지 않습니다.</p>
+          <pre class="prompt-text" id="l-p1">너는 10년 차 데이터 분석가야.
+내일 실습에 쓸 가짜(Mock) "민원 접수 대장" 데이터를 만들어 줘. 실제 개인정보는 쓰지 마.
+[항목] 접수번호, 접수일, 민원유형, 민원내용(1문장), 처리부서, 처리상태(접수/처리중/완료), 처리일수
+[건수] 20건
+[규칙] 민원유형은 교통·환경·주민등록·시설·기타 중 하나, 처리일수는 1~14일 사이, 날짜는 2026년 11~12월
+[출력] 보기 편한 표 + 엑셀에서 바로 열 수 있는 CSV 코드 블록</pre>
+          <p class="practice-tip">💡 팁: AI가 표를 만들어 주면 'Copy code' 버튼으로 복사해 메모장에 붙여넣고 확장자를 .csv로 저장하면 바로 엑셀에서 열립니다.</p>
+        </div>
+
+        <!-- 실습 2 -->
+        <div class="practice" id="practice-2">
+          <div class="practice-head">
+            <h4>실습 2. 결과물 대화형 수정 (Tuning)</h4>
+            <button type="button" class="copy-btn" data-copy-target="l-p2">복사</button>
+          </div>
+          <p class="practice-goal">🎯 목표: 한 번에 원하는 결과가 나오지 않았을 때, 대화를 이어 가며 결과물을 고치는 방법을 익힙니다.</p>
+          <pre class="prompt-text" id="l-p2">좋습니다. 데이터가 잘 생성되었습니다. 하지만 조건을 조금 수정하고 싶습니다.
+[수정 지시]
+1. 기존 데이터에 '담당부서' 컬럼을 추가해 주세요. (교통과, 환경과, 민원봉사과 중 하나로 배정)
+2. 처리일수 숫자 뒤에 '일' 글자를 빼고 숫자만 표시해 주세요.
+3. 처리상태가 '접수'인 항목만 따로 뽑아 표로 다시 보여 주세요.
+4. 수정된 결과를 다시 표와 CSV 형식으로 출력해 주세요.</pre>
+          <p class="practice-tip">💡 팁: "틀렸어, 다시 해"보다 "이 부분을 이렇게 바꿔 줘"라고 구체적으로 지시하는 것이 훨씬 빠릅니다.</p>
+        </div>
+
+        <!-- 실습 3 -->
+        <div class="practice" id="practice-3">
+          <div class="practice-head">
+            <h4>실습 3. 회의록·메모 → 결정사항과 할 일 표</h4>
+            <button type="button" class="copy-btn" data-copy-target="l-p3">복사</button>
+          </div>
+          <p class="practice-goal">🎯 목표: 회의 메모나 녹취 정리본을 회의록, 할 일 표, 공유용 3줄 요약으로 바꿉니다.</p>
+          <pre class="prompt-text" id="l-p3">너는 회의록 정리 담당자야.
+첨부한(또는 아래 붙여넣은) 회의 메모를 읽고 세 가지를 만들어 줘.
+① 회의록: 안건 / 공유 사항 / 결정 사항 / 보류 사항 / 다음 회의
+② 할 일 표: 업무 | 담당자 | 기한 | 근거 발언(원문 그대로)
+③ 후속 공유용 3줄 요약 (보고용 메신저 문구)
+담당자·기한이 불명확하면 지어내지 말고 "확인 필요"로 따로 모아 줘.
+
+[회의 메모]
+여기에 회의 메모를 붙여넣으세요.</pre>
+          <p class="practice-tip">💡 팁: 회의 메모에 이름·연락처가 있으면 먼저 개인정보 변환기로 가명 처리한 뒤 붙여넣습니다.</p>
+        </div>
+
+        <!-- 실습 4 -->
+        <div class="practice" id="practice-4">
+          <div class="practice-head">
+            <h4>실습 4. 공문·기안문 초안 &amp; 보고용 요약</h4>
+            <button type="button" class="copy-btn" data-copy-target="l-p4">복사</button>
+          </div>
+          <p class="practice-goal">🎯 목표: 실제 업무에 가까운 공문 초안을 만들고, 시달 문서는 보고용 3줄 요약으로 정리합니다.</p>
+          <pre class="prompt-text" id="l-p4">너는 지방자치단체 공문서 작성 10년 차 주무관이야.
+[상황] 문경시청 ○○과에서 관내 ○○기관(단체)에 아래 내용을 공문으로 안내하려고 해.
+- 안내 내용: [예: 2027년 겨울방학 청소년 프로그램 참가자 모집]
+- 일시·장소: [예: 2027. 1. 5.~1. 23. / ○○문화회관]
+- 요청 사항: [예: 참가자 명단을 2026. 12. 30.까지 제출]
+[요청]
+1. 기안문 형식(제목, 수신, 경유, 공문 내용, 붙임, 발신명의)으로 초안
+2. 본문은 "1. 관련 / 2. ○○ / 3. ○○" 항목형으로 간결하게
+3. 읽기 쉬운 행정 문체로 쓰고, 확정되지 않은 날짜·기관명은 [ ]로 표시
+4. 마지막에 담당자가 확인할 사항 3가지를 체크리스트로</pre>
+          <p class="practice-tip">💡 팁: 긴 시달 문서는 위 프롬프트 대신 "한 줄 핵심 / 핵심 3가지 / 숫자·일정 표 / 결정·확인 필요 사항"을 요청해 보고용으로 요약합니다.</p>
+        </div>
+
+        <!-- 실습 5 -->
+        <div class="practice" id="practice-5">
+          <div class="practice-head">
+            <h4>실습 5. 말로 만드는 내부용 웹 도구</h4>
+            <button type="button" class="copy-btn" data-copy-target="l-p5">복사</button>
+          </div>
+          <p class="practice-goal">🎯 목표: 체크리스트·계산기·안내 페이지를 HTML 한 파일로 만들어 내 컴퓨터에서 바로 열어 봅니다. (원 교안의 'Cursor로 hello.py 만들기'를 ChatGPT 실습에 맞게 바꾼 활동입니다.)</p>
+          <pre class="prompt-text" id="l-p5">너는 웹 개발자야. 나는 코딩을 몰라.
+"민원 응대 전화 체크리스트"로 쓸 수 있는 웹 페이지 1개를 만들어 줘.
+[조건]
+1. HTML·CSS·JavaScript를 한 파일에 모두 넣어서 저장하면 바로 열리게
+2. 항목: 인사·소속/성명 확인, 민원 요지 메모, 관련 부서 확인, 처리 기한 안내, 통화 종료 인사 등 체크박스 5~7개
+3. 체크한 내용은 브라우저를 닫아도 남도록 로컬 저장
+4. 상단에 오늘 날짜, 하단에 "전체 초기화" 버튼
+5. 흰 배경·짙은 네이비 포인트, 큰 글씨, 스마트폰에서도 보기 좋게
+6. 코드 전체와 함께 "메모장에 붙여넣고 checklist.html로 저장해 열기" 순서를 1~3번으로 설명</pre>
+          <p class="practice-tip">💡 실행 방법: ChatGPT가 준 코드 전체를 복사 → 메모장에 붙여넣기 → 파일명을 <strong>checklist.html</strong>로 저장 → 파일을 더블클릭해 브라우저에서 열기. 행사 안내 페이지·간단한 계산기도 같은 방식으로 만들 수 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 검수·보안 -->
+      <section class="doc-section" id="safety">
+        <h2><span class="num">05</span>검수 3원칙 · 실무 보안 수칙</h2>
+        <p>AI는 빠르지만 틀릴 수 있습니다. 실무에 쓰기 전에 아래 원칙을 꼭 적용하세요.</p>
+        <div class="doc-callout green">
+          <p><strong>검수 3원칙</strong></p>
+          <ol>
+            <li><strong>원본은 그대로, 결과는 새 파일로</strong> — 원본 문서·CSV는 절대 덮어쓰지 않습니다.</li>
+            <li><strong>숫자와 날짜는 원본과 대조</strong> — 합계·일정·기관명은 "검산 결과를 한 줄로 적어 줘"라고 요청해 확인합니다.</li>
+            <li><strong>보내기·지우기·결제·제출·공개는 사람이</strong> — AI에게는 초안까지만 맡깁니다.</li>
+          </ol>
+        </div>
+        <div class="notice">
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <div><strong>실무 보안 수칙</strong> — 내부 문서·비공개 민원인의 개인정보(이름·연락처·주민번호·상세 주소)는 그대로 붙여 넣지 말고, <a href="privacy.html">개인정보 변환기</a>로 가명 처리하거나 더미 데이터로 실습하세요.</div>
+        </div>
+        <ul>
+          <li>ChatGPT 계정의 대화 기록 설정과 회사·기관의 AI 사용 지침을 함께 확인합니다.</li>
+          <li>개인정보 변환기의 자동 탐지는 보조 도구이므로, 변환 결과에 개인정보가 남아 있지 않은지 눈으로 한 번 더 확인합니다.</li>
+          <li>AI가 만든 문서는 초안입니다. 사실관계·법령·예산 등은 담당자가 최종 확인합니다.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="doc-section" id="faq">
+        <h2><span class="num">06</span>자주 묻는 질문</h2>
+        <h3>Q. AI가 자꾸 엉뚱한 코드나 답을 줍니다. 왜 그럴까요?</h3>
+        <p>A. 지시가 모호하기 때문입니다. "엑셀 합쳐 줘" 대신 "어떤 폴더의, 어떤 확장자를 가진, 몇 번째 시트를 합칠 것인지" 구체적으로 명시하세요.</p>
+        <h3>Q. 에러가 영어로 나와서 모르겠습니다.</h3>
+        <p>A. 에러 메시지를 그대로 복사해 AI에게 붙여넣고 "이 에러가 왜 났는지, 어떻게 해결하는지 한국어로 초보자도 따라 할 수 있게 설명해 줘"라고 말하면 됩니다. 이것이 바이브 코딩의 핵심입니다.</p>
+        <h3>Q. 무료 ChatGPT로도 되나요?</h3>
+        <p>A. 오늘 실습 대부분은 무료 버전으로 가능합니다. 다만 파일 첨부 횟수·고급 분석·이미지 생성 등은 무료 한도가 있으니, 자주 쓰게 되면 유료 요금제를 검토하세요.</p>
+        <h3>Q. 개인정보가 걱정됩니다.</h3>
+        <p>A. 계획서·안내서·매뉴얼 같은 공개 문서는 그대로, 민원·회의록처럼 개인정보가 섞인 문서는 <a class="inline-link" href="privacy.html">개인정보 변환기</a>로 가명 처리한 뒤 넣습니다. 변환기의 모든 처리는 브라우저 안에서만 이뤄지고 서버로 전송되지 않습니다.</p>
+        <h3>Q. 만든 웹 도구는 어디에 저장하나요?</h3>
+        <p>A. ChatGPT가 준 HTML 코드를 메모장에 붙여넣고 <strong>.html</strong> 확장자로 내 컴퓨터에 저장하면 됩니다. 더블클릭하면 브라우저에서 바로 열리고, 파일만 옮기면 다른 PC에서도 쓸 수 있습니다.</p>
+        <h3>Q. AI가 숫자나 날짜를 틀리게 말합니다.</h3>
+        <p>A. 프롬프트에 "자료에 없는 내용은 지어내지 말고 '확인 필요'로 표시"와 "합계·날짜를 원본과 대조해 검산 결과를 한 줄로 적어 줘"를 꼭 넣고, 최종 확인은 사람이 합니다.</p>
+      </section>
+
+      <!-- 체크리스트 -->
+      <section class="doc-section" id="checklist">
+        <h2><span class="num">07</span>1차시 마무리 셀프 체크리스트</h2>
+        <p>오늘 수업이 끝나면 직접 체크해 보세요. 체크 표시는 이 브라우저에만 저장됩니다.</p>
+        <div class="checklist">
+          <label><input type="checkbox" data-check-id="c1"><span>바이브 코딩의 개념과 자연어 프로그래밍의 의미를 이해했는가?</span></label>
+          <label><input type="checkbox" data-check-id="c2"><span>개인정보 변환기로 가명 치환·마스킹하고 AI 답변을 원복할 수 있는가?</span></label>
+          <label><input type="checkbox" data-check-id="c3"><span>R-C-T(역할-맥락-지시) 프레임워크에 맞춰 프롬프트를 작성할 수 있는가?</span></label>
+          <label><input type="checkbox" data-check-id="c4"><span>가짜(Mock) 민원 데이터와 CSV를 만들어 분류·집계해 보았는가?</span></label>
+          <label><input type="checkbox" data-check-id="c5"><span>회의록을 결정사항·할 일 표로 정리해 보았는가?</span></label>
+          <label><input type="checkbox" data-check-id="c6"><span>말로 만든 HTML 한 파일 도구를 브라우저에서 열어 보았는가?</span></label>
+          <label><input type="checkbox" data-check-id="c7"><span>에러 메시지를 AI에게 질문해 해결하는 과정을 이해했는가?</span></label>
+          <label><input type="checkbox" data-check-id="c8"><span>내일 출근해서 바로 해 볼 일 1개를 정했는가?</span></label>
+        </div>
+      </section>
+
+      <!-- 커리큘럼 -->
+      <section class="doc-section" id="curriculum">
+        <h2><span class="num">08</span>바이브 코딩 실무 자동화 마스터 (8주 과정)</h2>
+        <p>파이썬 코드를 직접 작성하지 않고, ChatGPT·Cursor·Make 같은 AI/노코드 도구와 대화하며 결과물을 만드는 8주 커리큘럼입니다. 오늘은 1주차입니다.</p>
+        <div class="table-wrap">
+          <table class="data-table curriculum-table">
+            <thead>
+              <tr><th scope="col">주차</th><th scope="col">주제</th><th scope="col">핵심 실습 내용</th><th scope="col">시청 업무 예시</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1주차</strong></td><td>바이브 코딩의 이해</td><td>AI와 대화하는 법(프롬프트 구조화) 및 도구 셋업</td><td>개인정보 변환기, 공문·회의록 초안</td></tr>
+              <tr><td><strong>2주차</strong></td><td>데이터/엑셀 자동화</td><td>ChatGPT 고급 데이터 분석으로 엑셀 취합·시각화</td><td>민원 대장 유형별 집계, 부서별 실적 합치기</td></tr>
+              <tr><td><strong>3주차</strong></td><td>공문서/Word 자동화</td><td>Cursor AI에 말로 지시해 공문서·수료증 대량 생성</td><td>명단으로 안내문·수료증 일괄 만들기</td></tr>
+              <tr><td><strong>4주차</strong></td><td>웹 데이터 수집(크롤링)</td><td>웹 스크래핑 툴 + AI로 데이터 자동 정리</td><td>보도자료·정책 자료 표로 정리</td></tr>
+              <tr><td><strong>5주차</strong></td><td>AI 블로그 원고 기획</td><td>Claude/ChatGPT로 SEO 최적화 원고 생성</td><td>시정 소식·정책 홍보 원고 초안</td></tr>
+              <tr><td><strong>6주차</strong></td><td>노코드(No-code) 입문</td><td>Make/Zapier 기초: 구글 시트와 이메일·메신저 연동</td><td>신청 현황 시트 → 알림 자동 발송</td></tr>
+              <tr><td><strong>7주차</strong></td><td>블로그 자동 포스팅</td><td>Make + OpenAI + 티스토리/워드프레스 무인 포스팅</td><td>홈페이지·소식지 초안 자동 게시</td></tr>
+              <tr><td><strong>8주차</strong></td><td>나만의 AI 비서 만들기</td><td>내 업무 매뉴얼을 학습한 맞춤형 챗봇(Custom GPTs) 제작</td><td>우리 부서 민원 응대·공문 작성 비서</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 진행 메모 -->
+      <section class="doc-section" id="teacher">
+        <h2><span class="num">09</span>진행 메모 (강사용)</h2>
+        <p>원 교안의 '1주차 샘플 수업 교안'을 30대 실무 공무원·2시간 일정에 맞게 조정한 운영 메모입니다. 세부 타임라인은 <a class="inline-link" href="index.html#timeline">수업 안내 페이지</a>에 있습니다.</p>
+        <ul>
+          <li><strong>도입(13:00)</strong> — "코딩을 몰라도 된다"는 점을 먼저 강조해 진입 장벽을 낮추고, 개인정보 변환기를 바로 시연합니다.</li>
+          <li><strong>기초 설명은 짧게</strong> — 스마트폰·ChatGPT 기초(로그인·첨부·복사·음성)는 5분으로 압축하고, 질문은 실습 중에 받습니다.</li>
+          <li><strong>개념은 실무 언어로</strong> — "자연어가 코드", "What은 내가, How는 AI"를 공문·회의록·민원 CSV 예시로 설명합니다.</li>
+          <li><strong>실습 중심</strong> — 프롬프트 카드는 복사 버튼으로 바로 붙여넣게 하고, 결과가 나오면 옆 사람과 1분씩 보여 줍니다.</li>
+          <li><strong>시간이 부족하면</strong> — 실습 4·5 중 조별로 하나씩 선택하게 하고, 나머지는 교안 링크로 안내합니다.</li>
+          <li><strong>보안·검수 강조</strong> — 실습 중 민감 정보가 보이면 즉시 개인정보 변환기로 가명 처리하게 하고, 보내기·제출은 사람이 한다는 점을 마무리에서 다시 짚습니다.</li>
+          <li><strong>마무리(14:55)</strong> — 각자 "내일 출근해서 해 볼 일 1개"를 말하고, 8주 커리큘럼과 연계 자료를 안내합니다.</li>
+        </ul>
+        <div class="doc-callout">
+          <p><strong>참고 자료</strong> — 원본: Google Drive 「바이브 코딩 1차시 상세 교안 및 워크북(20페이지 분량)」, 「바이브 코딩 실무 자동화 커리큘럼 및 워크북」. 연계: <a class="inline-link" href="https://patrickdfg.github.io/bwork/" target="_blank" rel="noopener">ChatGPT Work 실습 자료 (11단계)</a>, <a class="inline-link" href="degital.html">경상북도 AI·디지털배움터</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><span class="footer-brand">문경시청 공무원 AI·디지털 교육</span> · 경상북도 AI·디지털배움터 · 실습·워크북</div>
+    <div class="footer-links">
+      <a href="index.html">수업 안내</a>
+      <a href="privacy.html">개인정보 변환기</a>
+      <a href="degital.html">디지털배움터 전체화면</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
