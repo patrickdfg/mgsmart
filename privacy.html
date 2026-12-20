@@ -158,88 +158,79 @@
       <div class="section-head">
         <span class="section-num">직접 만들어 보기 · 바이브 코딩 프롬프트</span>
         <h2 class="section-title">개인정보 변환기를 내 손으로 만들기</h2>
-        <p class="section-desc">지금 쓰는 이 변환기와 같은 도구를 ChatGPT에 프롬프트 한 번 붙여넣어 직접 만들 수 있습니다. 1단계(기본 만들기) → 2단계(업그레이드) 순서로 요청해 보세요.</p>
+        <p class="section-desc">지금 쓰는 이 변환기와 같은 도구를 ChatGPT로 직접 만들 수 있습니다. 짧게 시작하고 한 가지씩 덧붙여 가며 완성해 보세요.</p>
       </div>
 
       <div class="build-steps">
         <div class="build-step">
           <span class="n">1단계</span>
-          <h3>기본 변환기 만들기</h3>
-          <p>아래 <strong>[프롬프트 복사]</strong>를 누르고 ChatGPT에 붙여넣으면 단일 HTML 파일이 나옵니다. 저장해서 열면 바로 동작합니다.</p>
+          <h3>짧게 시작하기</h3>
+          <p>아래 네 줄짜리 프롬프트를 ChatGPT에 붙여넣습니다. 받은 코드를 메모장에 붙여 <strong>privacy.html</strong>로 저장하고 열어 봅니다.</p>
         </div>
         <div class="build-step">
           <span class="n">2단계</span>
-          <h3>업그레이드하기</h3>
-          <p>같은 대화에서 원복 기능 보강, CSV 업로드, 표 미리보기까지 확장 프롬프트로 이어서 요청합니다.</p>
+          <h3>한 가지씩 덧붙이기</h3>
+          <p>원복하기, 마스킹, 계좌·주소 찾기를 <strong>하나씩</strong> 요청합니다. 하나 넣을 때마다 저장해서 열어 확인합니다.</p>
         </div>
         <div class="build-step">
           <span class="n">3단계</span>
           <h3>내 업무에 맞게 고치기</h3>
-          <p>"우리 부서 민원 유형을 추가해 줘", "버튼 색을 바꿔 줘"처럼 대화를 이어 가며 다듬습니다.</p>
+          <p>"버튼을 더 크게 해 줘", "샘플 민원문 버튼을 넣어 줘"처럼 마음에 안 드는 곳을 직접 말해 다듬습니다.</p>
         </div>
       </div>
 
       <article class="prompt-card">
         <div class="prompt-head">
           <div class="prompt-title-group">
-            <span class="prompt-cat">1단계 · 기본 만들기 (완성형 단일 HTML)</span>
-            <h3>개인정보 변환기 바이브 코딩 프롬프트</h3>
+            <span class="prompt-cat">1단계 · 짧게 시작</span>
+            <h3>개인정보 변환기 첫 프롬프트</h3>
           </div>
           <button type="button" class="copy-btn" data-copy-target="p-build-main">프롬프트 복사</button>
         </div>
-        <p class="prompt-use">초보자도 이 프롬프트 하나만 붙여넣으면 서버 전송 없는 개인정보 변환기(탐지 6종·가명 치환·마스킹·원복·샘플·복사·초기화)를 만들 수 있습니다.</p>
-        <pre class="prompt-text" id="p-build-main">너는 시니어 프론트엔드 개발자야. 나는 코딩을 전혀 모르는 실무 공무원이고, ChatGPT에 붙여넣어 바로 쓸 수 있는 "개인정보 변환기" 웹 페이지 1개를 만들고 싶어.
-
-[결과물] HTML·CSS·JavaScript를 모두 한 파일에 넣은 privacy.html 1개. 더블클릭하면 브라우저에서 바로 열리고, 서버·인터넷 연결 없이 동작할 것.
-
-[핵심 원칙]
-- 입력한 글은 절대 서버로 전송하지 마. 모든 처리는 브라우저 안에서만 해.
-- 화면 맨 위에 "이 페이지의 입력값은 서버로 전송되지 않습니다" 안내를 눈에 띄게 넣어.
-
-[자동 탐지 항목] 체크박스로 켜고 끌 수 있게
-1. 주민등록번호 (예: 900101-1234567)
-2. 휴대전화·일반전화 (010-1234-5678, 054-550-1234)
-3. 이메일 (hong@example.com)
-4. 계좌번호·카드번호
-5. 성명: "민원인: 홍길동", "김영희 주무관", "홍길동 민원인" 같은 문맥 패턴 + 직접 입력한 이름 목록(쉼표 구분)
-6. 도로명·지번 주소
-
-[변환 모드] 라디오 버튼 2가지
-- 가명 치환: [민원인_1], [연락처_1], [주민번호_1], [이메일_1], [계좌_1], [주소_1]처럼 번호를 붙여 바꾸고, 같은 값은 같은 번호로 통일
-- 마스킹: 홍*동, 010-****-5678, 900101-1******, h***@example.com, 문경시 ***처럼 일부만 가림
-
-[기능]
-- [샘플 민원문 넣기] 버튼: 가상의 이름·전화·주민번호·이메일·계좌·주소가 들어간 더미 민원문을 입력창에 바로 채우고 변환까지 실행
-- [변환하기] 버튼과 탐지 결과 배지(예: 이름 2 · 연락처 2 · 주민번호 1 · 이메일 1)
-- [변환 결과 복사] 버튼
-- [AI 결과 원복하기]: 가명 치환표를 이용해, AI가 [민원인_1] 같은 표시를 그대로 둔 답변을 붙여넣으면 원래 값으로 되돌리기
-- [초기화] 버튼
-- 치환표는 새로고침하거나 탭을 닫으면 사라지게 하고, 어디에도 저장하지 마.
-
-[디자인]
-- 흰 배경, 짙은 네이비(#16324f) 포인트, 넉넉한 여백의 깔끔한 공공기관 업무 도구 스타일
-- 다크 네온·유리 질감·과한 그라데이션 금지
-- 스마트폰(390px)에서도 보기 좋게
-
-[마무리] 코드 전체를 하나의 코드 블록으로 주고, 저장·실행 방법을 1~3번으로 짧게 알려 줘.</pre>
+        <p class="prompt-use">처음부터 완벽하게 요청할 필요가 없습니다. 이 네 줄로 시작해 화면을 보고 고쳐 가는 것이 바이브 코딩입니다.</p>
+        <pre class="prompt-text" id="p-build-main">개인정보 가리기 웹 페이지를 HTML 파일 하나로 만들어 줘.
+글을 붙여 넣고 [변환하기]를 누르면 이름·전화번호·주민번호·이메일을
+[민원인_1], [연락처_1]처럼 바꿔 줘.
+입력한 글은 인터넷으로 보내지 말고 브라우저 안에서만 처리해.</pre>
       </article>
 
       <article class="prompt-card">
         <div class="prompt-head">
           <div class="prompt-title-group">
-            <span class="prompt-cat">2단계 · 업그레이드 (원복 보강 · 엑셀/CSV 업로드)</span>
-            <h3>확장 프롬프트 — 한 번 더 붙여넣기</h3>
+            <span class="prompt-cat">2단계 · 덧붙이기 1</span>
+            <h3>원복하기 버튼</h3>
           </div>
-          <button type="button" class="copy-btn" data-copy-target="p-build-upgrade">확장 프롬프트 복사</button>
+          <button type="button" class="copy-btn" data-copy-target="p-build-up1">프롬프트 복사</button>
         </div>
-        <p class="prompt-use">1단계에서 만든 코드를 받은 뒤, 같은 대화에 이어서 붙여넣으면 CSV 일괄 변환까지 되는 도구로 커집니다.</p>
-        <pre class="prompt-text" id="p-build-upgrade">방금 만든 개인정보 변환기 HTML 파일을 아래 기능으로 업그레이드해 줘. 수정된 HTML 파일 전체를 하나의 코드 블록으로 다시 출력해 줘.
+        <p class="prompt-use">AI 답을 실명으로 되돌리는 기능. 같은 대화에 이어서 붙여넣습니다.</p>
+        <pre class="prompt-text" id="p-build-up1">AI가 준 답을 붙여 넣으면 원래 값으로 되돌리는 [원복하기] 버튼을 추가해 줘.
+다른 기능은 바꾸지 마.</pre>
+      </article>
 
-1. 원복 기능 보강: AI 답변이 [민원인_1] 표시 주변의 공백이나 줄바꿈을 조금 바꿔도 원복되게 하고, 원복한 개수를 알려 줘.
-2. 엑셀/CSV 업로드: .csv 파일을 끌어다 놓거나 선택하면 표의 모든 행에서 개인정보를 한 번에 탐지·치환하고, 결과를 CSV 파일로 내려받게 해 줘. (xlsx는 라이브러리 없이 지원이 어려우면 CSV만 지원한다고 안내해 줘.)
-3. 결과 표 미리보기: 원본 값과 치환된 값이 나란히 보이는 표를 띄우고, 행별로 바뀐 개수를 표시해 줘.
-4. 변환 기록은 화면에만 남기고, 서버나 localStorage에는 절대 저장하지 마.
-5. 기존의 밝고 단정한 공공기관 스타일, "이 페이지의 입력값은 서버로 전송되지 않습니다" 안내, 스마트폰 대응은 그대로 유지해 줘.</pre>
+      <article class="prompt-card">
+        <div class="prompt-head">
+          <div class="prompt-title-group">
+            <span class="prompt-cat">2단계 · 덧붙이기 2</span>
+            <h3>마스킹 모드</h3>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="p-build-up2">프롬프트 복사</button>
+        </div>
+        <p class="prompt-use">일부만 가리는 방식 추가. 같은 대화에 이어서 붙여넣습니다.</p>
+        <pre class="prompt-text" id="p-build-up2">홍*동, 010-****-5678처럼 일부만 가리는 마스킹 모드도 고를 수 있게 해 줘.
+다른 기능은 바꾸지 마.</pre>
+      </article>
+
+      <article class="prompt-card">
+        <div class="prompt-head">
+          <div class="prompt-title-group">
+            <span class="prompt-cat">2단계 · 덧붙이기 3</span>
+            <h3>계좌·주소 찾기</h3>
+          </div>
+          <button type="button" class="copy-btn" data-copy-target="p-build-up3">프롬프트 복사</button>
+        </div>
+        <p class="prompt-use">찾는 항목 늘리기. 같은 대화에 이어서 붙여넣습니다.</p>
+        <pre class="prompt-text" id="p-build-up3">계좌번호와 주소도 찾아서 가려 줘.
+다른 기능은 바꾸지 마.</pre>
       </article>
     </div>
   </section>
