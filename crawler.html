@@ -1,0 +1,388 @@
+<!-- 심화: 유해 광고글 감시 웹앱 만들기 페이지 (문경시청 바이브코딩 수업) -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심화: 유해 광고글 감시 웹앱 만들기 | 문경시청 공무원 AI·디지털 교육</title>
+<meta name="description" content="문경시청·유관기관 공개 게시판의 유해 광고글을 찾아 휴대폰 웹앱으로 보는 도구를 GitHub로 만드는 방법입니다.">
+<meta name="theme-color" content="#16324f">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">문</span>
+      <span class="brand-text">
+        <span class="brand-org">경상북도 AI·디지털배움터</span>
+        <span class="brand-name">문경시청 공무원 AI·디지털 교육</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="index.html">수업 안내</a>
+      <a href="privacy.html">1. 개인정보 변환기</a>
+      <a href="terms.html">바이브코딩 용어</a>
+      <a href="connect.html">GitHub·플러그인</a>
+      <a href="crawler.html" class="is-active">심화: 광고글 감시 앱</a>
+      <a href="lesson.html">실습·워크북</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">심화 과제 · 수업 후 따라 하기</span>
+        <h2 class="section-title">유해 광고글 감시 웹앱 만들기</h2>
+        <p class="section-desc">문경시청 홈페이지(gbmg.go.kr)와 유관기관 공개 게시판에 올라오는 도박·불법 대출·성인 광고글을 1시간마다 찾아, 휴대폰에 설치한 웹앱으로 확인합니다. 서버나 유료 프로그램 없이 GitHub만으로 만듭니다.</p>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div><strong>시작 전에 꼭</strong> — ① 담당 부서(홈페이지 운영 부서)의 허락을 받고, 우리 기관과 유관기관의 <strong>공개 게시판</strong>만 확인합니다. ② 사이트의 robots.txt와 이용 약관을 확인합니다. ③ 1시간에 한 번 정도로 천천히 확인해 사이트에 부담을 주지 않습니다. ④ 작성자 이름·연락처 같은 개인정보는 저장하지 않고 제목·링크·날짜·걸린 단어만 남깁니다. ⑤ 삭제 조치는 사람이 글을 확인한 뒤 합니다.</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">구성</th><th scope="col">하는 일</th></tr></thead>
+          <tbody>
+            <tr><td><strong>crawler.py (파이썬)</strong></td><td>게시판을 열어 제목을 읽고, 금지어가 들어간 글만 골라 results.json에 저장</td></tr>
+            <tr><td><strong>GitHub Actions</strong></td><td>crawler.py를 1시간마다 자동으로 실행하고 결과를 저장소에 저장</td></tr>
+            <tr><td><strong>index.html (웹앱)</strong></td><td>results.json을 읽어 걸린 글을 휴대폰 화면에 카드로 보여 줌</td></tr>
+            <tr><td><strong>manifest.json · sw.js</strong></td><td>웹앱을 휴대폰 홈 화면에 앱처럼 설치할 수 있게 해 줌</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div><strong>왜 이렇게 나누나</strong> — 휴대폰 웹앱(브라우저)은 보안 때문에 다른 사이트의 글을 직접 가져올 수 없습니다. 그래서 GitHub Actions가 대신 가져와 파일로 저장하고, 웹앱은 그 파일만 읽습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="files">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01 — 준비</span>
+        <h2 class="section-title">저장소와 설정 파일 만들기</h2>
+        <p class="section-desc">GitHub에서 새 저장소(예: mg-ad-watch)를 만들고 아래 두 파일을 먼저 올립니다. [ ] 부분은 실제 게시판 주소로 바꿉니다.</p>
+      </div>
+      <div class="prompt-grid">
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">설정 파일 ①</span>
+              <h3>boards.json · 감시할 게시판 목록</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-boards">복사</button>
+          </div>
+          <p class="prompt-use">게시판 목록 화면의 주소(글 목록이 보이는 쪽)를 적습니다.</p>
+          <pre class="prompt-text" id="w-boards">[
+  {"name": "문경시청 [게시판 이름]", "url": "https://www.gbmg.go.kr/[게시판 목록 주소]"},
+  {"name": "[유관기관 이름] [게시판 이름]", "url": "[게시판 목록 주소]"}
+]</pre>
+        </article>
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">설정 파일 ②</span>
+              <h3>keywords.txt · 금지어 목록</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-keys">복사</button>
+          </div>
+          <p class="prompt-use">한 줄에 한 단어씩 적습니다. 나중에 계속 추가하면 됩니다.</p>
+          <pre class="prompt-text" id="w-keys">카지노
+토토
+바카라
+무직자 대출
+코인 리딩
+성인
+출장</pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="crawler">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02 — 감시 프로그램</span>
+        <h2 class="section-title">crawler.py 만들기 (짧게 시작 → 하나씩 덧붙이기)</h2>
+        <p class="section-desc">ChatGPT(또는 Codex)에 짧게 요청하고, 받은 코드를 crawler.py로 저장해 저장소에 올립니다. 그다음 한 가지씩 덧붙입니다.</p>
+      </div>
+      <div class="prompt-grid">
+        <article class="prompt-card is-wide">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">1단계 · 짧게 시작</span>
+              <h3>첫 프롬프트</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-c1">복사</button>
+          </div>
+          <p class="prompt-use">받은 코드를 crawler.py로 저장해 저장소에 올립니다.</p>
+          <pre class="prompt-text" id="w-c1">파이썬으로 게시판 감시 프로그램 crawler.py를 만들어 줘.
+boards.json에 적힌 게시판 주소를 열어서 글 제목과 링크를 가져오고,
+keywords.txt에 있는 단어가 제목에 들어간 글만 results.json에 저장해 줘.
+저장할 항목은 게시판 이름, 제목, 링크, 날짜, 걸린 단어만. 작성자 이름은 저장하지 마.</pre>
+        </article>
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">2단계 · 덧붙이기 1</span>
+              <h3>사이트 배려하기</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-c2">복사</button>
+          </div>
+          <p class="prompt-use">같은 대화에 이어서 붙여 넣습니다.</p>
+          <pre class="prompt-text" id="w-c2">게시판마다 robots.txt를 먼저 확인해서 막혀 있으면 건너뛰고,
+게시판 사이에 2초씩 쉬어 줘. 다른 기능은 바꾸지 마.</pre>
+        </article>
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">2단계 · 덧붙이기 2</span>
+              <h3>오류에도 멈추지 않기</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-c3">복사</button>
+          </div>
+          <p class="prompt-use">같은 대화에 이어서 붙여 넣습니다.</p>
+          <pre class="prompt-text" id="w-c3">게시판 하나에서 오류가 나도 멈추지 말고 다음 게시판으로 넘어가게 해 줘.
+이미 저장한 글은 다시 저장하지 말고, 맨 위에 마지막 확인 시각을 넣어 줘.</pre>
+        </article>
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">2단계 · 덧붙이기 3</span>
+              <h3>제목을 못 찾을 때</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-c4">복사</button>
+          </div>
+          <p class="prompt-use">게시판마다 화면 구조가 달라서 제목을 못 찾을 수 있습니다. 게시판 화면에서 마우스 오른쪽 → "페이지 소스 보기"로 글 목록 부분을 복사해 붙여 넣습니다.</p>
+          <pre class="prompt-text" id="w-c4">[게시판 이름]에서 제목을 못 가져와.
+아래는 그 게시판 글 목록 부분의 HTML이야. 이걸 보고 제목과 링크 찾는 방법을 고쳐 줘.
+다른 게시판 코드는 바꾸지 마.
+
+[HTML 붙여 넣기]</pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="actions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03 — 자동 실행</span>
+        <h2 class="section-title">GitHub Actions로 1시간마다 돌리기</h2>
+        <p class="section-desc">GitHub Actions는 저장소 안의 프로그램을 정해진 시간마다 GitHub 서버에서 대신 실행해 줍니다.</p>
+      </div>
+      <div class="prompt-grid">
+        <article class="prompt-card is-wide">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">자동 실행 프롬프트</span>
+              <h3>crawl.yml 만들기</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-a1">복사</button>
+          </div>
+          <p class="prompt-use">받은 내용을 저장소의 .github/workflows/crawl.yml 파일로 만듭니다. GitHub에서 Add file → Create new file을 누르고 파일 이름 칸에 그대로 적으면 폴더까지 만들어집니다.</p>
+          <pre class="prompt-text" id="w-a1">crawler.py를 GitHub Actions로 1시간마다 자동 실행하는 .github/workflows/crawl.yml을 만들어 줘.
+실행이 끝나면 바뀐 results.json을 저장소에 커밋하고,
+Actions 탭에서 손으로도 실행할 수 있게 해 줘.
+필요한 패키지 설치와 저장소 쓰기 권한 설정도 넣어 줘.</pre>
+        </article>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-time">설정</div>
+          <div class="tl-dot" aria-hidden="true">1</div>
+          <div class="tl-body">
+            <h3>쓰기 권한 켜기</h3>
+            <p>저장소 Settings → Actions → General → Workflow permissions에서 Read and write permissions를 고르고 Save합니다. 이것이 꺼져 있으면 결과를 저장하지 못합니다.</p>
+            <div class="tl-tags"><span class="tag">Read and write</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-time">시험</div>
+          <div class="tl-dot" aria-hidden="true">2</div>
+          <div class="tl-body">
+            <h3>손으로 한 번 실행</h3>
+            <p>Actions 탭 → 왼쪽에서 만든 작업 선택 → Run workflow를 누릅니다. 초록색 체크가 뜨면 성공, 빨간색이면 기록을 열어 오류 문장을 복사해 ChatGPT에 물어봅니다.</p>
+            <div class="tl-tags"><span class="tag">Run workflow</span><span class="tag">오류는 복사해서 질문</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-time">확인</div>
+          <div class="tl-dot" aria-hidden="true">3</div>
+          <div class="tl-body">
+            <h3>results.json 확인</h3>
+            <p>저장소에 results.json이 생기고 걸린 글이 들어 있는지 봅니다. 아무것도 없으면 금지어를 일부러 넣은 시험 글이 있는 게시판으로 먼저 확인합니다.</p>
+            <div class="tl-tags"><span class="tag">결과 파일</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div><strong>시간 주의</strong> — GitHub Actions의 예약 시간은 한국 시간이 아니라 세계 표준시(UTC) 기준이고, 붐비는 시간에는 몇 분 늦게 실행될 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="app">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04 — 휴대폰 웹앱</span>
+        <h2 class="section-title">결과를 보여 주는 웹앱 만들기</h2>
+        <p class="section-desc">같은 저장소에 index.html과 설치용 파일을 만들고 GitHub Pages로 공개합니다.</p>
+      </div>
+      <div class="prompt-grid">
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">화면 만들기</span>
+              <h3>결과 화면 index.html</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-p1">복사</button>
+          </div>
+          <p class="prompt-use">받은 코드를 index.html로 저장합니다.</p>
+          <pre class="prompt-text" id="w-p1">results.json을 읽어서 걸린 글을 최신순 카드로 보여 주는 index.html을 만들어 줘.
+게시판별로 걸러 보는 버튼, 제목을 누르면 원래 글로 가는 링크,
+마지막 확인 시각을 넣어 줘. 휴대폰 큰 글씨, 흰 배경·짙은 네이비 포인트.</pre>
+        </article>
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-cat">설치되게 만들기</span>
+              <h3>웹앱(PWA)으로 바꾸기</h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="w-p2">복사</button>
+          </div>
+          <p class="prompt-use">PWA는 웹 페이지를 휴대폰 홈 화면에 앱처럼 설치하게 해 주는 방식입니다.</p>
+          <pre class="prompt-text" id="w-p2">이 index.html을 휴대폰 홈 화면에 설치할 수 있는 웹앱(PWA)으로 바꿔 줘.
+manifest.json, sw.js를 만들고 index.html에 연결해 줘.
+앱 이름은 "광고글 감시", 아이콘은 192px·512px 두 개가 필요하다고 할 때 만드는 방법도 알려 줘.
+각 파일 전체 코드를 따로 보여 줘.</pre>
+        </article>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-time">업로드</div>
+          <div class="tl-dot" aria-hidden="true">1</div>
+          <div class="tl-body">
+            <h3>파일 올리기</h3>
+            <p>index.html, manifest.json, sw.js, 아이콘 두 개를 저장소에 올리고 Commit changes를 누릅니다.</p>
+            <div class="tl-tags"><span class="tag">5개 파일</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-time">공개</div>
+          <div class="tl-dot" aria-hidden="true">2</div>
+          <div class="tl-body">
+            <h3>GitHub Pages 켜기</h3>
+            <p>Settings → Pages에서 Branch를 main / (root)로 고르고 Save합니다. 1~2분 뒤 https://아이디.github.io/mg-ad-watch/ 로 열립니다.</p>
+            <div class="tl-tags"><span class="tag">main / (root)</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div><strong>공개 범위</strong> — 무료 계정의 GitHub Pages는 공개 저장소에서 동작하므로 게시판 목록·금지어·결과가 누구에게나 보입니다. 결과에는 개인정보가 없어야 하고, 공개가 곤란하면 기관 내부 서버나 유료 비공개 Pages를 검토합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="qr">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">05 — QR과 설치</span>
+        <h2 class="section-title">QR로 휴대폰에 설치하기</h2>
+        <p class="section-desc">웹앱 주소를 QR 코드로 만들어 휴대폰 카메라로 찍고 홈 화면에 설치합니다.</p>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-time">QR</div>
+          <div class="tl-dot" aria-hidden="true">1</div>
+          <div class="tl-body">
+            <h3>QR 코드 만들기</h3>
+            <p>PC 크롬에서 웹앱 주소를 열고 오른쪽 위 ⋮ 메뉴 → "전송, 저장, 공유" → "QR 코드 만들기"를 누르면 QR 그림이 나옵니다. 다운로드해서 화면에 띄우거나 인쇄합니다. 메뉴 이름은 크롬 버전에 따라 조금 다를 수 있습니다.</p>
+            <div class="tl-tags"><span class="tag">크롬 QR 코드 만들기</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-time">찍기</div>
+          <div class="tl-dot" aria-hidden="true">2</div>
+          <div class="tl-body">
+            <h3>휴대폰으로 열기</h3>
+            <p>휴대폰 기본 카메라로 QR을 비추면 주소가 뜹니다. 눌러서 엽니다.</p>
+            <div class="tl-tags"><span class="tag">기본 카메라</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-time">안드로이드</div>
+          <div class="tl-dot" aria-hidden="true">3</div>
+          <div class="tl-body">
+            <h3>안드로이드 설치</h3>
+            <p>크롬에서 연 상태로 오른쪽 위 ⋮ → "홈 화면에 추가" 또는 "앱 설치"를 누릅니다. 홈 화면에 아이콘이 생깁니다.</p>
+            <div class="tl-tags"><span class="tag">크롬</span><span class="tag">홈 화면에 추가</span></div>
+          </div>
+        </article>
+        <article class="tl-item">
+          <div class="tl-time">아이폰</div>
+          <div class="tl-dot" aria-hidden="true">4</div>
+          <div class="tl-body">
+            <h3>아이폰 설치</h3>
+            <p>사파리에서 연 상태로 아래쪽 공유 버튼 → "홈 화면에 추가"를 누릅니다.</p>
+            <div class="tl-tags"><span class="tag">사파리</span><span class="tag">홈 화면에 추가</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div><strong>알림이 필요하면</strong> — 설치한 웹앱은 열 때마다 최신 결과를 보여 줍니다. 새 글이 걸릴 때 바로 알림을 받고 싶다면 다음 단계로 "결과가 생기면 메일을 보내 줘"처럼 Actions에 기능을 덧붙여 봅니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="check">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">06 — 마무리</span>
+        <h2 class="section-title">점검표</h2>
+        <p class="section-desc"></p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">확인할 것</th><th scope="col">기준</th></tr></thead>
+          <tbody>
+            <tr><td><strong>허락</strong></td><td>담당 부서 승인, 공개 게시판만</td></tr>
+            <tr><td><strong>사이트 부담</strong></td><td>robots.txt 확인, 1시간 간격, 게시판 사이 쉬기</td></tr>
+            <tr><td><strong>개인정보</strong></td><td>작성자 정보 저장 안 함, 제목·링크·날짜·걸린 단어만</td></tr>
+            <tr><td><strong>오탐</strong></td><td>"대출 상담 안내"처럼 정상 글이 걸릴 수 있으니 삭제 전 사람이 확인</td></tr>
+            <tr><td><strong>유지 관리</strong></td><td>게시판 주소·화면이 바뀌면 프롬프트 ④로 고치기, 금지어는 keywords.txt에 추가</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><span class="footer-brand">문경시청 공무원 AI·디지털 교육</span> · 경상북도 AI·디지털배움터 · 2026. 12. 21.(월) 13:00~15:00</div>
+    <div class="footer-links">
+      <a href="index.html">수업 안내</a>
+      <a href="privacy.html">개인정보 변환기</a>
+      <a href="terms.html">바이브코딩 용어</a>
+      <a href="connect.html">GitHub·플러그인</a>
+      <a href="crawler.html">심화: 광고글 감시 앱</a>
+      <a href="lesson.html">실습·워크북</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
