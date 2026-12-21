@@ -4,9 +4,9 @@
 (function () {
   'use strict';
 
-  var SECTION_IDS = ['overview', 'privacy', 'terms', 'connect', 'crawler', 'lesson'];
+  var SECTION_IDS = ['overview', 'aicmp', 'privacy', 'terms', 'connect', 'crawler', 'lesson'];
 
-  /* 슬라이드 구성 — 회전 순서 = 수업 흐름 그대로(15장).
+  /* 슬라이드 구성 — 회전 순서 = 수업 흐름 그대로(17장).
      각 항목은 기존 한 페이지의 최상위 블록(요소 자체)을 통째로 옮겨 보여 주므로
      내용이 100% 유지되고, 개인정보 변환기 같은 실제 동작 요소도 이벤트가 그대로 살아 있습니다. */
   var SLIDE_DEFS = [
@@ -14,6 +14,8 @@
     { section: 'overview', kicker: '개요', title: '2시간 진행 타임라인', selectors: ['#timeline'] },
     { section: 'overview', kicker: '개요', title: '좋은 프롬프트의 3요소, R-C-T', selectors: ['#rct'] },
     { section: 'overview', kicker: '개요', title: '실전 프롬프트 카드 · 연계 자료', selectors: ['#prompts', '#resources'] },
+    { section: 'aicmp', kicker: 'AI 비교', title: 'AI 비교 ① — ChatGPT · Gemini · Claude', selectors: ['#aicmp-ai'] },
+    { section: 'aicmp', kicker: 'AI 비교', title: 'AI 비교 ② — 비서형 AI 앱 (피클 · 뮤즈)', selectors: ['#aicmp-assistant'] },
     { section: 'privacy', kicker: '개인정보 변환기', title: '개인정보 변환기 — 비식별·가명 치환', selectors: ['.privacy-hero', '#converter'] },
     { section: 'privacy', kicker: '개인정보 변환기', title: '개인정보 변환기를 내 손으로 만들기', selectors: ['#privacy-build'] },
     { section: 'terms', kicker: '용어', title: '바이브코딩 용어', selectors: ['#terms-what', '#terms-ai', '#terms-web', '#terms-git', '#terms-sec'] },
