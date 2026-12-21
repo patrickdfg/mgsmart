@@ -1,0 +1,471 @@
+<!-- 문경시청 바이브코딩 특강 발표 슬라이드 (한 장 = 한 화면, 화살표로 넘김, E 편집) -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표 슬라이드 | 문경시청 공무원 AI·디지털 교육</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+html,body{margin:0;height:100%;background:#0f1b2b;overflow:hidden}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section.slide{position:absolute;inset:0;width:1920px;height:1080px}
+#stage>section.slide:not(.on){display:none!important}
+#stage>section.slide.on{animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+body.editing #stage>section.slide.on{outline:6px dashed #c9a24a;outline-offset:-14px;cursor:text}
+#bar{position:fixed;right:16px;bottom:16px;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(15,27,43,.82);color:#fff;font:600 14px 'Pretendard Variable',Pretendard,sans-serif;opacity:0;transition:opacity .25s;z-index:10}
+body.show-bar #bar,#bar:hover,body.editing #bar{opacity:1}
+#bar button,#bar a{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;cursor:pointer;text-decoration:none}
+#bar button.on{background:#c9a24a;border-color:#c9a24a}
+#bar #count{padding:0 8px;font-variant-numeric:tabular-nums}
+#notes{position:fixed;left:16px;bottom:16px;max-width:min(720px,60vw);max-height:40vh;overflow:auto;padding:14px 18px;border-radius:14px;background:rgba(15,27,43,.92);color:#eef2f7;font:400 16px/1.6 'Pretendard Variable',Pretendard,sans-serif;white-space:pre-wrap;display:none;z-index:10}
+body.show-notes #notes{display:block}
+#help{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(15,27,43,.82);color:#fff;font:500 14px 'Pretendard Variable',Pretendard,sans-serif;opacity:0;transition:opacity .25s;z-index:10;white-space:nowrap}
+body.show-bar #help{opacity:1}
+/* ---- 슬라이드 디자인 (강사용 슬라이드와 같은 스타일) ---- */
+:root{--navy:#1F3A5F;--light:#F7F6F2;--ink:#14213D;--soft:#4A5568;--teal:#0F6E70;--orange:#B4531A;--line:#DCE1E8;--card:#FFFFFE}
+section{padding:128px;background:var(--light);color:var(--ink);font-family:'Pretendard Variable',Pretendard,Arial,sans-serif;display:flex;flex-direction:column;box-sizing:border-box;word-break:keep-all}
+section.dark{background:var(--navy);color:var(--light)}
+section.accent{background:var(--teal);color:var(--light)}
+.eyebrow{font-size:36px;font-weight:700;color:var(--teal);margin:0 0 16px;letter-spacing:.02em}
+.eyebrow.light{color:#BFD8D5}
+h2.t{font-size:80px;font-weight:900;line-height:1.2;margin:0 0 48px;color:var(--navy)}
+.cover{justify-content:center}
+.hero{font-size:116px;font-weight:900;line-height:1.18;margin:0 0 40px;color:var(--light)}
+.sub{font-size:46px;color:#D6E0EA;margin:0;line-height:1.5}
+.by{font-size:34px;color:#BFD8D5;margin:72px 0 0}
+.divider{justify-content:center}
+.dt{font-size:120px;font-weight:900;margin:0 0 32px;line-height:1.15;color:var(--light)}
+.statement{justify-content:center}
+.quote{font-size:84px;font-weight:900;line-height:1.35;margin:0;color:var(--navy)}
+.quote.light{color:var(--light);margin-bottom:40px}
+.hl{color:var(--teal)}
+.u{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:12px}
+.body{font-size:46px;color:var(--soft);line-height:1.5;margin:0}
+.body b{color:var(--ink)}
+.mt{margin-top:48px}
+.cards{display:flex;gap:32px}
+.card{flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:64px 52px;box-sizing:border-box}
+.card h3{font-size:58px;font-weight:700;margin:0 0 16px;color:var(--navy);line-height:1.25}
+.card p{font-size:42px;margin:0;color:var(--soft);line-height:1.45}
+.card .big{font-size:112px;font-weight:900;color:var(--teal);margin:0 0 8px;line-height:1}
+.card .tag{font-size:36px;font-weight:700;color:var(--teal);margin:0 0 16px}
+.card .tag.o{color:var(--orange)}
+.card .mono{font-family:'Pretendard Variable',Pretendard,monospace;font-size:50px;color:var(--ink);line-height:1.5}
+.card .warn{font-size:38px;color:var(--orange);font-weight:700;margin-top:24px}
+.card.bad{border-color:#E8C3A8}
+.card.good{border-color:#9CCBC9}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card.sm{padding:52px 44px}
+.card.sm h3{font-size:56px;margin-bottom:14px}
+.card.sm p{font-size:40px}
+table.plan,table.tt{border-collapse:collapse;width:100%}
+.plan th{font-size:32px;color:var(--soft);text-align:left;padding:0 24px 16px;border-bottom:3px solid var(--navy)}
+.plan td{font-size:44px;line-height:1.4;padding:12px 24px;border-bottom:2px solid var(--line);color:var(--ink)}
+.plan td:first-child{color:var(--teal);font-weight:700;width:300px}
+.plan tr.rest td{color:var(--soft)}
+.tt td{font-size:42px;line-height:1.4;padding:14px 24px;border-bottom:2px solid var(--line);color:var(--soft)}
+.tt td.k{font-weight:700;color:var(--navy);width:340px}
+.steps5,.steps4{display:flex;gap:24px}
+.st{flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:56px 32px;box-sizing:border-box}
+.st .n{font-size:88px;font-weight:900;color:var(--teal);margin:0 0 16px;line-height:1}
+.st h3{font-size:54px;margin:0 0 14px;color:var(--navy)}
+.st p{font-size:37px;margin:0;color:var(--soft);line-height:1.45}
+.chain{display:flex;align-items:stretch;gap:16px}
+.ch{flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:64px 24px;text-align:center;box-sizing:border-box}
+.ch h3{font-size:56px;margin:0 0 10px;color:var(--navy)}
+.ch p{font-size:37px;margin:0;color:var(--soft)}
+.ch .n{font-size:80px;font-weight:900;color:var(--teal);margin:0 0 12px}
+.ch.hl2{border-color:var(--teal);background:#E6F1F0}
+.ar{font-size:44px;color:var(--teal);margin:0;align-self:center;font-weight:700}
+.big3 .ch{padding:72px 36px}
+.link{font-size:50px;font-weight:700;color:var(--teal);margin:72px 0 0}
+.two{display:flex;gap:48px;align-items:flex-start}
+.two .ol{flex:1}
+.two .card{flex:1.1}
+.ol{font-size:56px;color:var(--ink);margin:0;padding-left:64px;line-height:1.5}
+.ol li{margin-bottom:32px}
+.ol.big{font-size:60px}
+.rl{font-size:66px;font-weight:700;color:var(--light);margin:0;padding-left:64px;line-height:1.45}
+.rl li{margin-bottom:36px}
+.fragment{opacity:0}
+.fragment.visible{opacity:1}
+
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section id="baeumteo" data-notes="사진 촬영용 첫 화면입니다. 경상북도 AI디지털배움터 리플렛 앞면·뒷면 전체를 띄워 두고 수업 사진을 찍습니다. 다음 장부터 수업을 시작합니다." class="slide" style="background:#fbfbf8;padding:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+<div style="display:flex;gap:24px;align-items:center;justify-content:center"><img src="leaflet-front.jpg" alt="경상북도 AI디지털배움터 리플렛 앞면 — 교육과정·교육일시·교육문의" style="height:840px;width:auto;box-shadow:0 8px 28px rgba(20,33,61,.18)"><img src="leaflet-back.jpg" alt="경상북도 AI디지털배움터 리플렛 뒷면 — 교육 대상·신청방법·거점센터·교육내용" style="height:840px;width:auto;box-shadow:0 8px 28px rgba(20,33,61,.18)"></div>
+<p style="margin:0;font-size:36px;font-weight:700;color:#1F3A5F">경상북도 AI디지털배움터 · 문경시청 공무원 AI·디지털 교육 · 2026. 12. 21.(월) 문경시청 정보화교육장</p>
+</section>
+<section id="cover" data-notes="안녕하세요. 오늘 13시부터 15시까지 두 시간 동안 코딩을 몰라도 AI에게 말로 설명해서 업무용 앱을 만드는 방법을 같이 해 봅니다.
+수업 자료는 노션 링크로 나눠 드렸고 실습 프롬프트는 거기서 복사해서 쓰시면 됩니다. 수업 사이트(patrickdfg.github.io/mgsmart)의 개인정보 변환기를 먼저 열어 두게 합니다." class="slide dark cover" >
+<p class="eyebrow light">2026. 12. 21.(월) 13:00~15:00 · 문경시청 정보화교육장</p>
+<h1 class="hero">코딩 몰라도 괜찮습니다<br>AI와 말로 만드는 업무 앱</h1>
+<p class="sub">바이브코딩 · 개인정보 변환기 · GitHub · ChatGPT 플러그인</p>
+<p class="by">경상북도 AI·디지털배움터 · 강사 임명진</p>
+</section>
+<section id="agenda" data-notes="개인정보 변환기로 시작해서 실전 실습이 세 개입니다. 쉬는 시간 5분에는 GitHub 계정을 아직 못 만든 분을 도와 드립니다.
+노트북, 크롬, ChatGPT 계정을 지금 한 번 확인해 주세요." class="slide " >
+<p class="eyebrow">오늘의 진행</p>
+<h2 class="t">120분 이렇게 갑니다</h2>
+<table class="plan">
+<tr><th>시간</th><th>내용</th></tr>
+<tr><td>13:00–13:10</td><td>개인정보 변환기</td></tr>
+<tr><td>13:10–13:30</td><td>바이브코딩 개념·용어 · R-C-T</td></tr>
+<tr><td>13:30–13:55</td><td><b>실전 ①</b> 공문·회의록·민원 데이터</td></tr>
+<tr class="rest"><td>13:55–14:00</td><td>쉬는 시간 · GitHub 계정 준비</td></tr>
+<tr><td>14:00–14:35</td><td><b>실전 ②</b> 웹 도구를 GitHub에 올리기</td></tr>
+<tr><td>14:35–15:00</td><td><b>실전 ③</b> ChatGPT 플러그인 · 보안 수칙</td></tr>
+</table>
+</section>
+<section id="goals" data-notes="오늘 목표는 이 세 가지입니다. 특히 2번, 끝날 때 각자 휴대폰으로 자기 앱 링크를 열어 보는 것이 목표입니다." class="slide " >
+<p class="eyebrow">오늘 가져갈 것</p>
+<h2 class="t">수업이 끝나면 세 가지가 남습니다</h2>
+<div class="cards">
+<div class="card"><p class="big">1</p><h3>개인정보 가리기 습관</h3><p>AI에 넣기 전에 가리고 받은 답은 되돌리기</p></div>
+<div class="card"><p class="big">2</p><h3>내 링크 하나</h3><p>내가 만든 업무 앱이 인터넷 주소로 열림</p></div>
+<div class="card"><p class="big">3</p><h3>연결된 ChatGPT</h3><p>드라이브·GitHub와 이어진 AI를 안전하게 쓰기</p></div>
+</div>
+</section>
+<section id="sec3" data-notes="수업을 개인정보 변환기로 시작합니다. 공무원 업무에서 AI를 쓸 때 가장 먼저 걸리는 것이 개인정보이기 때문입니다." class="slide dark divider" >
+<p class="eyebrow light">1 · 13:00–13:10 · 먼저 하는 실습</p><h2 class="dt">개인정보 변환기</h2>
+</section>
+<section id="why" data-notes="외부 AI에 넣은 내용은 우리 기관 밖 서버로 갑니다. 그래서 개인을 알아볼 수 있는 정보는 넣지 않는 것이 원칙입니다.
+가명처리라고 부릅니다. 대응표가 있으면 되돌릴 수 있다는 점이 익명처리와 다릅니다." class="slide " >
+<p class="eyebrow">왜 필요한가</p>
+<h2 class="t">개인정보는 가리고 넣습니다</h2>
+<div class="cards">
+<div class="card bad"><p class="tag o">그대로 넣으면</p><p class="mono">홍길동(900101-1234567)이 010-1234-5678로 문의</p></div>
+<div class="card good"><p class="tag">가려서 넣으면</p><p class="mono">[민원인_1]([주민번호_1])이 [연락처_1]로 문의</p></div>
+</div>
+<p class="body mt">AI 답을 받은 뒤 <b>[민원인_1] → 홍길동</b>으로 다시 되돌립니다. 일부만 가리는 <b>마스킹</b>(홍*동)은 되돌릴 수 없습니다.</p>
+</section>
+<section id="tool" data-notes="개인정보 변환기를 띄워 [샘플 민원문 넣기]로 시연합니다. 주민번호·전화·이메일·계좌/카드·성명·주소 6종을 찾고, 가명 치환과 마스킹 두 모드가 있습니다.
+이 도구는 브라우저 안에서만 돌아가고 어디에도 보내지 않습니다. 창을 닫으면 표도 사라지니 되돌리기 전에 닫지 않도록 안내합니다.
+노션의 프롬프트 ①을 함께 써야 AI가 [민원인_1] 표시를 지우지 않습니다." class="slide " >
+<p class="eyebrow">흐름</p>
+<h2 class="t">가리기 → AI → 되돌리기</h2>
+<div class="chain big3">
+<div class="ch"><p class="n">1</p><h3>변환하기</h3><p>샘플 민원문 → 가명 치환</p></div><p class="ar">→</p>
+<div class="ch"><p class="n">2</p><h3>ChatGPT</h3><p>가린 글로 공문 초안 요청</p></div><p class="ar">→</p>
+<div class="ch"><p class="n">3</p><h3>원복하기</h3><p>답 붙여 넣고 [AI 결과 원복하기]</p></div>
+</div>
+<p class="link">patrickdfg.github.io/mgsmart/privacy.html</p>
+</section>
+<section id="lab1" data-notes="10분 안에 한 바퀴만 돌리면 됩니다.
+돌아다니면서 확인할 것: AI 답에 [민원인_1] 같은 표시가 그대로 남아 있는지, 원복하기로 되돌아오는지.
+한계도 말해 줍니다. 자동 탐지는 보조 도구라서 놓치는 것이 있을 수 있으니 결과를 눈으로 한 번 더 확인합니다." class="slide " >
+<p class="eyebrow">실습 · 10분</p>
+<h2 class="t">샘플 민원문으로 한 바퀴 돌려 봅니다</h2>
+<div class="cards">
+<div class="card"><p class="tag">1</p><h3>변환하기</h3><p>샘플 민원문 넣기 → 가명 치환 → 결과 복사</p></div>
+<div class="card"><p class="tag">2 · 노션 프롬프트 ①</p><h3>ChatGPT에 넣기</h3><p>표시는 바꾸지 말고 회신 공문 초안으로</p></div>
+<div class="card"><p class="tag">3</p><h3>원복하기</h3><p>답을 붙여 넣고 원래 값으로 되돌리기</p></div>
+</div>
+<p class="body mt">빨리 끝난 분은 변환기 아래 <b>직접 만들어 보기</b> 프롬프트로 나만의 변환기를 만들어 봅니다.</p>
+</section>
+<section id="sec1" data-notes="첫 번째 파트입니다. 바이브코딩이 무엇인지부터 봅니다." class="slide dark divider" >
+<p class="eyebrow light">2 · 13:10–13:20</p><h2 class="dt">바이브코딩이란</h2>
+</section>
+<section id="what" data-notes="영어로 Vibe coding입니다. 2025년 초에 AI 연구자 안드레이 카파시가 쓴 말이 퍼졌습니다.
+핵심은 코드를 한 줄 한 줄 이해하지 않아도 결과물을 보고 말로 고치면서 완성해 간다는 점입니다.
+여러분이 보고서 초안을 주무관에게 맡기고 &quot;여기 고쳐 주세요&quot; 하는 것과 비슷합니다." class="slide statement" >
+<p class="eyebrow">바이브코딩</p>
+<p class="quote">코드를 쓰는 대신<br><span class="hl">원하는 결과를 말로 설명하고</span><br>보면서 고쳐 가는 방식</p>
+</section>
+<section id="flow" data-notes="여기서 시연을 한 번 합니다. ChatGPT에 &quot;회의 타이머 HTML 하나로 만들어 줘&quot;라고 입력하고 받은 코드를 메모장에 저장해 크롬으로 엽니다.
+그다음 &quot;남은 시간이 1분이면 빨간색으로&quot; 한 번 더 요청해서 고쳐지는 모습을 보여 줍니다.
+4번이 제일 중요합니다. 한 번에 완벽하게 받으려 하지 말고 한 가지씩 고칩니다." class="slide " >
+<p class="eyebrow">일하는 순서</p>
+<h2 class="t">말하기 → 받기 → 열기 → 고치기 → 올리기</h2>
+<div class="steps5">
+<div class="st"><p class="n">1</p><h3>말하기</h3><p>"민원 건수를 날짜별로 세는 화면 만들어 줘"</p></div>
+<div class="st"><p class="n">2</p><h3>받기</h3><p>AI가 HTML 파일 한 개를 줌</p></div>
+<div class="st"><p class="n">3</p><h3>열기</h3><p>브라우저로 열어 눌러 봄</p></div>
+<div class="st"><p class="n">4</p><h3>고치기</h3><p>"버튼 더 크게" 다시 말함</p></div>
+<div class="st"><p class="n">5</p><h3>올리기</h3><p>GitHub에 올려 링크로 공유</p></div>
+</div>
+</section>
+<section id="uses" data-notes="공통점은 혼자 또는 우리 팀이 쓰는 작은 도구라는 것입니다. 큰 행정 시스템을 만드는 게 아닙니다.
+여러분 부서에서 매주 반복하는 엑셀 작업 하나를 떠올려 보세요. 오늘 실습 ②에서 그걸 만들어 봅니다." class="slide " >
+<p class="eyebrow">업무에서 바로 쓸 만한 것</p>
+<h2 class="t">이런 작은 도구부터 시작합니다</h2>
+<div class="grid3">
+<div class="card sm"><h3>민원 서류 체크리스트</h3><p>빠진 서류 확인</p></div>
+<div class="card sm"><h3>행사 신청 집계표</h3><p>읍면동별 합계</p></div>
+<div class="card sm"><h3>보도자료 글자 수</h3><p>제목·본문 길이 확인</p></div>
+<div class="card sm"><h3>회의 타이머</h3><p>안건별 시간 배분</p></div>
+<div class="card sm"><h3>개인정보 가리기</h3><p>오늘 실습 ①</p></div>
+<div class="card sm"><h3>연가·시간외 계산기</h3><p>숫자만 넣으면 계산</p></div>
+</div>
+</section>
+<section id="warn" data-notes="할루시네이션이라고 합니다. 특히 서류 목록, 수수료, 법 조항은 AI가 지어내는 경우가 많습니다.
+앱의 모양은 AI에게 맡기고 내용은 우리가 책임진다고 생각하시면 됩니다." class="slide accent statement" >
+<p class="eyebrow light">먼저 알아 둘 점</p>
+<p class="quote light">AI는 <span class="u">그럴듯하게 틀립니다</span></p>
+<p class="sub">숫자·법령·규정이 들어간 앱은 결과를 반드시 사람이 확인합니다</p>
+</section>
+<section id="termsai" data-notes="프롬프트는 &quot;업무 지시서&quot;라고 생각하면 쉽습니다. 누가, 무엇을, 어떤 모양으로가 들어가면 좋은 프롬프트입니다.
+Codex와 플러그인은 뒤에서 직접 써 봅니다." class="slide " >
+<p class="eyebrow">AI 용어</p>
+<h2 class="t">대화할 때 자주 나오는 말</h2>
+<table class="tt">
+<tr><td class="k">프롬프트</td><td>AI에게 하는 요청 문장. 구체적일수록 결과가 좋아짐</td></tr>
+<tr><td class="k">LLM</td><td>ChatGPT·Claude·Gemini의 바탕이 되는 대규모 언어 모델</td></tr>
+<tr><td class="k">할루시네이션</td><td>사실이 아닌 내용을 그럴듯하게 지어내는 현상</td></tr>
+<tr><td class="k">에이전트</td><td>여러 단계를 스스로 실행하는 AI</td></tr>
+<tr><td class="k">Codex</td><td>GitHub에 코드를 고쳐 올려 주는 OpenAI 코딩 도구</td></tr>
+<tr><td class="k">플러그인</td><td>ChatGPT를 다른 서비스와 연결하는 묶음</td></tr>
+</table>
+</section>
+<section id="termsweb" data-notes="집으로 비유하면 HTML은 기둥과 벽, CSS는 벽지와 인테리어, 자바스크립트는 전기와 수도입니다.
+파일 하나에 다 넣으면 설치나 서버 없이 더블클릭으로 열립니다." class="slide " >
+<p class="eyebrow">웹 용어</p>
+<h2 class="t">화면은 세 가지로 만들어집니다</h2>
+<div class="cards">
+<div class="card"><p class="tag">HTML</p><h3>뼈대</h3><p>제목, 버튼, 입력창이 무엇인지</p></div>
+<div class="card"><p class="tag">CSS</p><h3>옷</h3><p>색, 글꼴, 배치</p></div>
+<div class="card"><p class="tag">JavaScript</p><h3>동작</h3><p>누르면 계산하는 움직임</p></div>
+</div>
+<p class="body mt">오늘 만드는 앱은 이 셋을 <b>index.html 파일 한 개</b>에 담습니다.</p>
+</section>
+<section id="termsgit" data-notes="GitHub는 코드를 보관하고 변경 기록을 남기는 곳입니다. 한글 문서의 &quot;다른 이름으로 저장&quot; 기록이 자동으로 쌓인다고 보시면 됩니다.
+PR은 오늘은 Codex 시연에서만 잠깐 봅니다." class="slide " >
+<p class="eyebrow">GitHub 용어</p>
+<h2 class="t">올리고 공개하는 흐름</h2>
+<div class="chain">
+<div class="ch"><h3>저장소</h3><p>프로젝트 폴더</p></div><p class="ar">→</p>
+<div class="ch"><h3>커밋</h3><p>저장 기록</p></div><p class="ar">→</p>
+<div class="ch"><h3>PR</h3><p>변경 제안</p></div><p class="ar">→</p>
+<div class="ch"><h3>배포</h3><p>인터넷에 올림</p></div><p class="ar">→</p>
+<div class="ch hl2"><h3>Pages</h3><p>무료 웹 주소</p></div>
+</div>
+<p class="body mt">결재로 치면 커밋은 <b>기안 저장</b>, PR은 <b>결재 올리기</b>입니다.</p>
+</section>
+<section id="sec2" data-notes="AI는 눈치가 없습니다. 역할, 맥락, 지시를 또박또박 적어 주면 결과가 확 달라집니다." class="slide dark divider" >
+<p class="eyebrow light">3 · 13:20–13:30</p><h2 class="dt">프롬프트 3요소 R-C-T</h2>
+</section>
+<section id="rct" data-notes="세 칸을 채우는 연습을 합니다. 역할은 누구처럼, 맥락은 왜·어떤 상황, 지시는 무엇을 어떤 모양으로입니다.
+확정되지 않은 날짜·기관명은 [ ]로 표시해 달라고 하는 습관을 붙여 줍니다." class="slide " >
+<p class="eyebrow">R-C-T</p>
+<h2 class="t">좋은 프롬프트의 3요소</h2>
+<div class="cards">
+<div class="card"><p class="big">R</p><h3>역할 Role</h3><p>"너는 지방자치단체 공문서 작성 10년 차 주무관이야."</p></div>
+<div class="card"><p class="big">C</p><h3>맥락 Context</h3><p>"○○과에서 관내 단체에 겨울방학 프로그램 모집 안내를 보내려고 해."</p></div>
+<div class="card"><p class="big">T</p><h3>지시 Task</h3><p>"기안문 형식으로 쓰고 확인할 점 3가지를 붙여 줘."</p></div>
+</div>
+</section>
+<section id="rct2" data-notes="수업 사이트 R-C-T 표의 예시를 하나 같이 바꿔 봅니다. 수강생에게 &quot;공지 좀 써줘&quot;를 넣었을 때와 오른쪽 문장을 넣었을 때를 직접 비교하게 합니다." class="slide " >
+<p class="eyebrow">바꿔 보기</p>
+<h2 class="t">같은 일, 다른 프롬프트</h2>
+<div class="cards">
+<div class="card bad"><p class="tag o">피하기</p><p class="mono">공지사항 글 좀 써줘. 주제는 겨울방학.</p></div>
+<div class="card good"><p class="tag">이렇게</p><p class="mono">너는 지자체 홍보 담당자야. 주민에게 알릴 겨울방학 청소년 프로그램 모집 안내문을 정중하고 쉽게 써 줘. 신청 방법은 [ ]로 표시해 줘.</p></div>
+</div>
+</section>
+<section id="sec6" data-notes="R-C-T를 바로 업무 문서에 써 봅니다. 프롬프트는 노션 ②~⑤에 있습니다." class="slide dark divider" >
+<p class="eyebrow light">4 · 13:30–13:55 · 실전 ①</p><h2 class="dt">공문·회의록·민원 데이터</h2>
+</section>
+<section id="p1" data-notes="기안문 10분, 회의록 7분, 민원 데이터 8분 정도로 나눕니다.
+민원 데이터는 실제 자료 대신 프롬프트 ④로 가짜 데이터를 먼저 만들고 집계합니다. 실제 자료를 쓴다면 반드시 개인정보 변환기를 거칩니다.
+AI가 낸 합계가 맞는지 엑셀이나 계산기로 한 번 확인하게 합니다." class="slide " >
+<p class="eyebrow">실전 ① 25분</p>
+<h2 class="t">노션 프롬프트 ②~⑤로 진행합니다</h2>
+<div class="cards">
+<div class="card"><p class="tag">프롬프트 ②</p><h3>기안문 초안</h3><p>항목형 본문, 미정은 [ ], 확인할 점 3가지</p></div>
+<div class="card"><p class="tag">프롬프트 ③</p><h3>회의록 → 할 일 표</h3><p>담당자·기한 모르면 "확인 필요"</p></div>
+<div class="card"><p class="tag">프롬프트 ④·⑤</p><h3>가짜 민원 대장 → 집계</h3><p>20건 만들고 유형별 건수·비율, 합계 검산</p></div>
+</div>
+<p class="body mt">결과는 <b>새 문서</b>로 받고 숫자는 <b>원본과 대조</b>합니다.</p>
+</section>
+<section id="break" data-notes="쉬는 시간에 GitHub 가입을 도와 드립니다. 이메일 인증 메일이 오는 데 시간이 걸릴 수 있습니다." class="slide dark divider" >
+<p class="eyebrow light">13:55–14:00</p><h2 class="dt">쉬는 시간</h2><p class="sub">GitHub 계정이 없는 분은 지금 github.com에서 가입해 주세요</p>
+</section>
+<section id="sec4" data-notes="두 번째 실습입니다. 내 업무 앱을 만들어 인터넷 주소로 공개합니다. 설치할 프로그램은 없습니다." class="slide dark divider" >
+<p class="eyebrow light">5 · 14:00–14:35 · 실전 ②</p><h2 class="dt">말로 만든 도구를 GitHub에 올리기</h2>
+</section>
+<section id="gh1" data-notes="제 화면을 따라 한 단계씩 같이 합니다.
+B에서 [ ] 안을 각자 부서 업무로 바꾸게 합니다. 예: 여권 발급 대신 우리 과 민원.
+C에서 가장 많이 틀리는 것: 파일 이름이 index.html.txt가 되는 경우. 메모장 저장할 때 파일 형식을 &quot;모든 파일&quot;로 바꾸게 합니다.
+D는 1~2분 기다려야 열립니다. 열리면 휴대폰으로 확인합니다." class="slide " >
+<p class="eyebrow">네 단계</p>
+<h2 class="t">설치 없이 웹에서 끝납니다</h2>
+<div class="steps4">
+<div class="st"><p class="n">A</p><h3>저장소 만들기</h3><p>+ → New repository<br>my-first-app · Public</p></div>
+<div class="st"><p class="n">B</p><h3>앱 만들기</h3><p>노션 프롬프트 ⑥을 내 업무로 바꿔 ChatGPT에</p></div>
+<div class="st"><p class="n">C</p><h3>파일 올리기</h3><p>index.html로 저장<br>upload → Commit</p></div>
+<div class="st"><p class="n">D</p><h3>공개하기</h3><p>Settings → Pages<br>main → Save</p></div>
+</div>
+<p class="link">https://아이디.github.io/my-first-app/</p>
+</section>
+<section id="ghwarn" data-notes="무료 계정의 GitHub Pages는 공개 저장소가 기본입니다. 앱의 틀만 올리고 실제 데이터는 올리지 않습니다." class="slide accent statement" >
+<p class="eyebrow light">꼭 지킬 것</p>
+<p class="quote light">Public 저장소는<br>전 세계 누구나 봅니다</p>
+<p class="sub">실제 민원 자료 · 내부 문서 · 비밀번호는 절대 올리지 않습니다</p>
+</section>
+<section id="codex" data-notes="시간이 남으면 시연합니다. Codex에 &quot;index.html에 다크 모드 버튼을 추가해 줘&quot;라고 요청하고 만들어진 PR을 합치면 Pages 화면에 반영됩니다.
+ChatGPT 안의 GitHub 연결은 읽기 전용이라 코드를 직접 고치지 못한다는 점을 구분해서 설명합니다." class="slide " >
+<p class="eyebrow">한 걸음 더 · 강사 시연</p>
+<h2 class="t">AI가 GitHub에 직접 고쳐 올리게 하기</h2>
+<div class="cards">
+<div class="card"><p class="tag o">ChatGPT의 GitHub 앱</p><h3>읽기만</h3><p>저장소 코드를 찾아 설명</p></div>
+<div class="card good"><p class="tag">Codex</p><h3>고치고 올리기</h3><p>chatgpt.com/codex에서 저장소 연결 → 요청 → PR 확인 → 합치기</p></div>
+</div>
+<p class="body mt">저장소 권한은 <b>필요한 저장소 하나만</b> 허용합니다.</p>
+</section>
+<section id="sec5" data-notes="마지막 실습입니다. ChatGPT를 다른 서비스와 연결해 봅니다." class="slide dark divider" >
+<p class="eyebrow light">6 · 14:35–14:52 · 실전 ③</p><h2 class="dt">ChatGPT 플러그인 사용하기</h2>
+</section>
+<section id="plugin" data-notes="2025년 12월에 커넥터가 앱으로 이름이 바뀌었고 2026년 7월에 앱 디렉터리가 플러그인 디렉터리로 옮겨졌습니다. 이미 연결해 둔 앱은 그대로 쓸 수 있습니다.
+메뉴 이름과 위치는 계정마다 조금 다를 수 있으니 제 화면과 다르면 손을 들어 주세요." class="slide " >
+<p class="eyebrow">플러그인이란</p>
+<h2 class="t">ChatGPT를 다른 서비스와 잇는 기능</h2>
+<div class="cards">
+<div class="card"><h3>2026년 7월부터</h3><p>예전 앱 디렉터리가 <b>플러그인 디렉터리</b>로 바뀜</p></div>
+<div class="card"><h3>안에 든 것</h3><p>앱(서비스 연결) + 스킬(작업 방법)</p></div>
+<div class="card"><h3>예시</h3><p>Google Drive · Canva · GitHub · Gmail</p></div>
+</div>
+<p class="body mt">쓸 수 있는 플러그인은 요금제·지역에 따라 다릅니다.</p>
+</section>
+<section id="plugin2" data-notes="실습: 개인 구글 드라이브에 테스트 문서를 하나 만들어 두고 &quot;행사 계획 문서 찾아서 표로 정리해 줘&quot;라고 요청합니다.
+GitHub 플러그인을 연결했다면 방금 만든 my-first-app을 설명해 달라고 해 봅니다.
+권한 설정은 꼭 짚습니다. 확인 없이 실행하는 옵션은 위험합니다." class="slide " >
+<p class="eyebrow">연결하고 쓰기</p>
+<h2 class="t">네 단계 + 권한 확인</h2>
+<div class="two">
+<ol class="ol">
+<li>플러그인 디렉터리 열기</li>
+<li>Google Drive 검색 → 추가</li>
+<li>로그인하고 권한 확인</li>
+<li>노션 프롬프트 ⑨로 요청</li>
+</ol>
+<div class="card"><p class="tag">권한 설정</p><h3>기본값 = 중요한 작업</h3><p>읽기는 알아서, 메일 보내기·파일 이동은 먼저 물어봄</p><p class="warn">"절대 묻지 않음"은 업무 계정에서 켜지 않기</p></div>
+</div>
+</section>
+<section id="rules" data-notes="오늘 배운 것 중 가장 중요한 슬라이드입니다. 기관마다 생성형 AI 사용 지침이 다를 수 있으니 소속 기관 지침을 먼저 확인하도록 안내합니다." class="slide accent statement" >
+<p class="eyebrow light">7 · 14:52–15:00 · 공무원 보안 수칙</p>
+<ol class="rl">
+<li>업무망·행정 시스템 계정은 외부 AI에 연결하지 않는다</li>
+<li>개인정보는 변환기로 가린 뒤에만 넣는다</li>
+<li>개인 계정과 업무 자료를 섞지 않는다</li>
+<li>기관의 생성형 AI 지침이 있으면 그것이 먼저다</li>
+</ol>
+</section>
+<section id="wrap" data-notes="질문을 받습니다. 노션 자료는 계속 열어 둘 테니 집이나 사무실에서 다시 해 보시면 됩니다.
+감사합니다." class="slide " >
+<p class="eyebrow">정리</p>
+<h2 class="t">오늘 기억할 네 문장</h2>
+<ol class="ol big">
+<li>바이브코딩은 말하고, 보고, 고치는 반복</li>
+<li>개인정보는 가리고 넣고, 받은 답은 되돌린다</li>
+<li>HTML 한 개 + GitHub Pages = 링크로 나누는 앱</li>
+<li>플러그인은 편하지만 권한은 최소로</li>
+</ol>
+<p class="body mt"><b>숙제</b> 내 앱 링크를 동료에게 보내고 "이것도 되나요?" 첫 요청 받아 오기</p>
+</section>
+</div></div>
+<div id="help">← → · 스페이스 넘기기 · F 전체화면 · E 편집 · N 노트 · Esc 편집 끝</div>
+<div id="notes"></div>
+<div id="bar" role="toolbar" aria-label="발표 조작">
+  <button type="button" id="prev" aria-label="이전">←</button>
+  <span id="count">1 / 1</span>
+  <button type="button" id="next" aria-label="다음">→</button>
+  <button type="button" id="edit" aria-pressed="false" title="화면 글자 바로 고치기 (E)">✎ 편집</button>
+  <button type="button" id="notesBtn" aria-pressed="false" title="발표자 노트 (N)">노트</button>
+  <button type="button" id="fs" title="전체화면 (F)">⛶ 전체화면</button>
+  <a href="./" title="수업 사이트로 돌아가기">사이트로</a>
+</div>
+<script>
+(function(){
+  'use strict';
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(stage.querySelectorAll('section.slide'));
+  var count=document.getElementById('count'), notes=document.getElementById('notes');
+  var editBtn=document.getElementById('edit'), notesBtn=document.getElementById('notesBtn');
+  var idx=0, editing=false, hideTimer=null;
+
+  // 화면 크기에 맞춰 16:9 슬라이드를 가운데에 꽉 차게 맞춤
+  function fit(){
+    var s=Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform='scale('+s+')';
+    stage.style.left=((innerWidth-1920*s)/2)+'px';
+    stage.style.top=((innerHeight-1080*s)/2)+'px';
+  }
+  function show(i){
+    if(editing) setEdit(false);
+    idx=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,k){ s.classList.toggle('on',k===idx); });
+    count.textContent=(idx+1)+' / '+slides.length;
+    notes.textContent=slides[idx].getAttribute('data-notes')||'(노트 없음)';
+    history.replaceState(null,'','#'+(idx+1));
+  }
+  function setEdit(on){
+    editing=on;
+    slides[idx].contentEditable=on?'true':'false';
+    document.body.classList.toggle('editing',on);
+    editBtn.classList.toggle('on',on);
+    editBtn.setAttribute('aria-pressed',on?'true':'false');
+    editBtn.textContent=on?'✎ 편집 끝':'✎ 편집';
+    if(on) slides[idx].focus();
+  }
+  function toggleNotes(){
+    var on=!document.body.classList.contains('show-notes');
+    document.body.classList.toggle('show-notes',on);
+    notesBtn.classList.toggle('on',on);
+    notesBtn.setAttribute('aria-pressed',on?'true':'false');
+  }
+  function toggleFs(){
+    var d=document, el=d.documentElement;
+    try{
+      if(!(d.fullscreenElement||d.webkitFullscreenElement)){ var r=el.requestFullscreen||el.webkitRequestFullscreen; if(r){ var p=r.call(el); if(p&&p.catch) p.catch(function(){}); } }
+      else { var x=d.exitFullscreen||d.webkitExitFullscreen; if(x){ var q=x.call(d); if(q&&q.catch) q.catch(function(){}); } }
+    }catch(e){}
+  }
+  function wake(){
+    document.body.classList.add('show-bar');
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(function(){ document.body.classList.remove('show-bar'); },2500);
+  }
+
+  document.getElementById('prev').addEventListener('click',function(){ show(idx-1); });
+  document.getElementById('next').addEventListener('click',function(){ show(idx+1); });
+  editBtn.addEventListener('click',function(){ setEdit(!editing); });
+  notesBtn.addEventListener('click',toggleNotes);
+  document.getElementById('fs').addEventListener('click',toggleFs);
+
+  // 슬라이드를 누르면 다음 장 (편집 중이거나 링크를 누를 때는 제외)
+  stage.addEventListener('click',function(e){
+    if(editing||e.target.closest('a,button')) return;
+    show(idx+1);
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    if(editing){
+      if(e.key==='Escape'){ e.preventDefault(); setEdit(false); }
+      return; // 편집 중에는 글자 입력만
+    }
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'||k==='ArrowDown'){ e.preventDefault(); show(idx+1); }
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'||k==='ArrowUp'){ e.preventDefault(); show(idx-1); }
+    else if(k==='Home'){ e.preventDefault(); show(0); }
+    else if(k==='End'){ e.preventDefault(); show(slides.length-1); }
+    else if(k==='f'||k==='F'){ e.preventDefault(); toggleFs(); }
+    else if(k==='e'||k==='E'){ e.preventDefault(); setEdit(true); }
+    else if(k==='n'||k==='N'){ e.preventDefault(); toggleNotes(); }
+  });
+
+  addEventListener('resize',fit);
+  addEventListener('mousemove',wake);
+  fit();
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(isNaN(start)?0:start-1);
+  wake();
+})();
+</script>
+</body>
+</html>

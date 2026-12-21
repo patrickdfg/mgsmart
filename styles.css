@@ -1455,3 +1455,5 @@ html:-webkit-full-screen .slide-stage { top: 0; }
 body.is-editing .slide-card-body { outline: 3px dashed var(--gold); outline-offset: -6px; cursor: text; }
 body.is-editing .slide-card-body:focus { outline: 3px dashed var(--gold); }
 @media print { .slide-btn-edit { display: none !important; } }
+
+a.slide-toggle { text-decoration: none; }
