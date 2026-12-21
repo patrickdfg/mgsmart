@@ -1426,3 +1426,32 @@ body.is-slides .site-header { visibility: hidden; }
   .onepage .site-header { display: block; }
   .lesson-details > summary .fold-hint { display: none; }
 }
+
+/* ---------- 발표 화면 꽉 채우기 · 큰 글자 · 편집 버튼 ---------- */
+body.is-slides .slide-stage { padding: 10px 0 78px; }
+body.is-slides .slide-card { width: calc(100% - 24px); }
+body.is-slides .slide-bar-inner { width: calc(100% - 24px); }
+html:fullscreen body.is-slides .section-nav { display: none; }
+html:fullscreen .slide-stage { top: 0; }
+html:-webkit-full-screen body.is-slides .section-nav { display: none; }
+html:-webkit-full-screen .slide-stage { top: 0; }
+@media (min-width: 1200px) {
+  .slide-card-head, .slide-card-body { zoom: 1.15; }
+}
+@media (min-width: 1500px) {
+  .slide-card-head, .slide-card-body { zoom: 1.35; }
+  .slide-bar-inner { zoom: 1.15; }
+}
+@media (min-width: 1900px) {
+  .slide-card-head, .slide-card-body { zoom: 1.6; }
+  .slide-bar-inner { zoom: 1.3; }
+}
+@media (min-width: 2400px) {
+  .slide-card-head, .slide-card-body { zoom: 2; }
+  .slide-bar-inner { zoom: 1.5; }
+}
+.slide-btn-edit { min-width: 0; padding: 10px 14px; }
+.slide-btn-edit.is-on { background: var(--gold); border-color: var(--gold); color: #fff; }
+body.is-editing .slide-card-body { outline: 3px dashed var(--gold); outline-offset: -6px; cursor: text; }
+body.is-editing .slide-card-body:focus { outline: 3px dashed var(--gold); }
+@media print { .slide-btn-edit { display: none !important; } }
