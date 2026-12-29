@@ -60,7 +60,7 @@
         <li><a href="#plan">수업 흐름</a></li>
         <li><a href="#map">Claude 한 바퀴 지도</a></li>
         <li><a href="#skill">필수 스킬 7종</a></li>
-        <li><a href="#workbook">워크북 (실습 1~8)</a></li>
+        <li><a href="#workbook">워크북 (실습 1~9)</a></li>
         <li><a href="#more">더 해 보기</a></li>
         <li><a href="#safety">확인 습관과 지킬 것</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
@@ -82,10 +82,11 @@
               <tr><th scope="row" style="width:120px">40~55분</th><td>실습 4. 메모로 한글 보고서 만들기</td></tr>
               <tr><th scope="row" style="width:120px">55~65분</th><td>실습 5. 받은 양식 빈칸 채우기</td></tr>
               <tr><th scope="row" style="width:120px">65~70분</th><td>쉬는 시간</td></tr>
-              <tr><th scope="row" style="width:120px">70~85분</th><td>실습 6. 엑셀 세 개 합치기</td></tr>
-              <tr><th scope="row" style="width:120px">85~100분</th><td>실습 7. 안내 페이지를 아티팩트로 만들기</td></tr>
-              <tr><th scope="row" style="width:120px">100~112분</th><td>실습 8. 프로젝트 만들기, 커넥터 시연</td></tr>
-              <tr><th scope="row" style="width:120px">112~120분</th><td>확인 습관과 마무리</td></tr>
+              <tr><th scope="row" style="width:120px">70~82분</th><td>실습 6. 엑셀 세 개 합치기</td></tr>
+              <tr><th scope="row" style="width:120px">82~92분</th><td>실습 7. 아티팩트 ① 행사 참석자 체크리스트</td></tr>
+              <tr><th scope="row" style="width:120px">92~104분</th><td>실습 8. 아티팩트 ② 문경시 출장여비 계산기</td></tr>
+              <tr><th scope="row" style="width:120px">104~114분</th><td>실습 9. 프로젝트 만들기, 커넥터 시연</td></tr>
+              <tr><th scope="row" style="width:120px">114~120분</th><td>확인 습관과 마무리</td></tr>
             </tbody>
           </table>
         </div>
@@ -101,8 +102,8 @@
               <tr><td><strong>웹 검색</strong></td><td>최신 정보를 출처와 함께 찾기</td><td>2</td></tr>
               <tr><td><strong>스킬</strong></td><td>우리 업무 방식을 한 번 알려 두기</td><td>3</td></tr>
               <tr><td><strong>파일</strong></td><td>한글, 엑셀 파일을 읽고 만들기</td><td>4, 5, 6</td></tr>
-              <tr><td><strong>아티팩트</strong></td><td>안내 페이지, 문서, 슬라이드를 만들고 나누기</td><td>7</td></tr>
-              <tr><td><strong>프로젝트</strong></td><td>지침과 파일을 모아 두고 이어서 일하기</td><td>8</td></tr>
+              <tr><td><strong>아티팩트</strong></td><td>체크리스트, 계산기, 안내 페이지를 만들고 나누기</td><td>7, 8</td></tr>
+              <tr><td><strong>프로젝트</strong></td><td>지침과 파일을 모아 두고 이어서 일하기</td><td>9</td></tr>
               <tr><td><strong>커넥터</strong></td><td>메일, 캘린더, 드라이브 같은 앱 잇기</td><td>강사 시연</td></tr>
             </tbody>
           </table>
@@ -131,7 +132,7 @@
       </section>
 
       <section class="doc-section" id="workbook">
-        <h2><span class="num">04</span>워크북 (실습 1~8)</h2>
+        <h2><span class="num">04</span>워크북 (실습 1~9)</h2>
         <p>회색 상자의 글을 복사해 Claude 새 대화에 붙여넣습니다. 나오는 기관과 사람은 모두 가상입니다.</p>
         <div class="notice">
           <span class="notice-icon" aria-hidden="true">!</span>
@@ -247,28 +248,58 @@
 
         <div class="practice" id="practice-7">
           <div class="practice-head">
-            <h4>실습 7. 안내 페이지를 아티팩트로 만들기</h4>
+            <h4>실습 7. 아티팩트 ① 행사 참석자 체크리스트</h4>
             <button type="button" class="copy-btn" data-copy-target="c-p7">복사</button>
           </div>
-          <p class="practice-goal">목표: 글이 아니라 바로 열어 보고 나눌 수 있는 결과물을 만듭니다.</p>
+          <p class="practice-goal">목표: 접수대에서 바로 쓸 수 있는 도구를 말로 만듭니다.</p>
           <ol>
             <li>새 대화에 아래 내용을 붙여넣습니다.</li>
-            <li>옆에 열린 화면에서 단추를 눌러 봅니다.</li>
-            <li>“글자를 더 크게, 신청 단추를 맨 위로”처럼 말로 고칩니다.</li>
+            <li>옆에 열린 화면에서 이름을 눌러 참석 인원이 바뀌는지 봅니다.</li>
+            <li>“안 온 사람만 보는 단추를 넣어줘”라고 이어서 부탁합니다.</li>
+            <li><a class="inline-link" href="practice/attendance.html" target="_blank" rel="noopener">완성 예시</a>와 비교합니다.</li>
           </ol>
-          <pre class="prompt-text" id="c-p7">스마트폰 교실(가상) 안내 웹페이지를 아티팩트로 만들어줘.
-- 일시: 2027년 3월 9일부터 매주 화요일 14시~16시
-- 대상: 만 65세 이상 주민 / 준비물: 본인 휴대폰
-- 자주 묻는 질문 세 개를 누르면 답이 펼쳐지게
-- 큰 글씨, 휴대폰에서도 보기 좋게
-개인정보를 입력받는 칸은 만들지 마.</pre>
-          <p class="practice-tip"><strong>확인</strong> 아티팩트는 공유하기 전까지 나만 볼 수 있습니다. 공유하기 전에 날짜와 장소를 다시 봅니다.</p>
+          <pre class="prompt-text" id="c-p7">행사 접수대에서 쓸 참석자 체크리스트를 아티팩트로 만들어줘.
+- 이름을 누르면 참석으로 표시되고 시각이 남게
+- 맨 위에 "참석 몇 명 / 전체 몇 명"을 크게
+- 이름으로 찾기, 현장에서 온 사람 추가하기
+- 명단은 "이름, 소속"을 여러 줄로 붙여 넣어 바꿀 수 있게
+- 엑셀에 붙여 넣을 수 있게 결과 복사 단추
+- 처음 명단은 가상 인물 8명, 휴대폰에서도 누르기 쉽게 크게
+전화번호나 생년월일을 넣는 칸은 만들지 마.</pre>
+          <p class="practice-tip"><strong>확인</strong> 이름을 두 번 누르면 참석이 취소되는지, 한 명을 추가하면 전체 인원도 늘어나는지 봅니다. 실제 명단은 기관 지침을 확인한 뒤에만 넣습니다.</p>
         </div>
 
         <div class="practice" id="practice-8">
           <div class="practice-head">
-            <h4>실습 8. 프로젝트로 우리 부서 비서 만들기</h4>
+            <h4>실습 8. 아티팩트 ② 문경시 출장여비 계산기</h4>
             <button type="button" class="copy-btn" data-copy-target="c-p8">복사</button>
+          </div>
+          <p class="practice-goal">목표: 근거 조문을 주고 계산기를 만든 뒤, 답을 아는 문제로 검사합니다.</p>
+          <ol>
+            <li>새 대화에 아래 내용을 붙여넣습니다. 금액 기준을 글에 직접 적어 준 것이 중요합니다.</li>
+            <li>아래 확인 문제 세 개를 넣어 답이 맞는지 봅니다.</li>
+            <li>틀리면 “공용차량 5시간이 10,000원이어야 하는데 다르게 나와. 고쳐줘”처럼 말합니다.</li>
+            <li><a class="inline-link" href="practice/travel-cost.html" target="_blank" rel="noopener">완성 예시</a>와 비교합니다.</li>
+          </ol>
+          <pre class="prompt-text" id="c-p8">문경시 공무원 국내 출장여비 계산기를 아티팩트로 만들어줘. 아래 기준만 쓰고 다른 금액은 넣지 마.
+[근거] 문경시 지방공무원 여비조례 제6조에 따라 공무원 여비 규정(제2호 해당자)을 따름
+[관내] 문경시 안 또는 12km 미만
+- 4시간 이상 20,000원, 4시간 미만 10,000원
+- 공용차량을 쓰면 10,000원 줄임, 전용차량 배정자는 0원
+- 하루에 여러 번 가도 합해서 20,000원까지
+- 왕복 2km 이내는 영수증 실비 (위 금액이 최대)
+[관외]
+- 일비 하루 25,000원 (공용차량이면 절반), 식비 하루 25,000원
+- 숙박비는 실제 낸 돈, 1박 상한 서울 100,000원 / 광역시 80,000원 / 그 밖 70,000원
+- 운임은 영수증 금액
+[화면] 항목별 금액과 합계, 근거 조문, "참고용, 회계 담당자 확인" 문구를 함께 보여줘.</pre>
+          <p class="practice-tip"><strong>확인</strong> 확인 문제입니다. ① 관내 5시간, 공용차량 = 10,000원 ② 서울 1박 2일, 운임 60,000원, 숙박비 95,000원 = 255,000원 ③ 관외 당일, 공용차량, 운임 없음 = 37,500원. 기준은 2026. 12. 29.에 확인했습니다. 쓰기 전에 <a class="inline-link" href="https://www.law.go.kr/자치법규/문경시지방공무원여비조례" target="_blank" rel="noopener">조례</a>와 <a class="inline-link" href="https://www.law.go.kr/법령/공무원여비규정" target="_blank" rel="noopener">여비 규정</a>이 바뀌었는지 봅니다.</p>
+        </div>
+
+        <div class="practice" id="practice-9">
+          <div class="practice-head">
+            <h4>실습 9. 프로젝트로 우리 부서 비서 만들기</h4>
+            <button type="button" class="copy-btn" data-copy-target="c-p9">복사</button>
           </div>
           <p class="practice-goal">목표: 매번 하던 설명을 한 번만 적어 두고 여러 대화에서 씁니다.</p>
           <ol>
@@ -277,7 +308,7 @@
             <li>실습 5의 신청서 파일을 프로젝트 파일로 올립니다.</li>
             <li>프로젝트 안에서 “신청서에 무엇을 적어야 하는지 주민에게 설명하는 글을 써줘”라고 부탁합니다.</li>
           </ol>
-          <pre class="prompt-text" id="c-p8">이 프로젝트는 마을 스마트폰 교실(가상) 업무를 돕는다.
+          <pre class="prompt-text" id="c-p9">이 프로젝트는 마을 스마트폰 교실(가상) 업무를 돕는다.
 - 받는 사람은 어르신이 많으니 쉬운 말과 짧은 문장으로 쓴다.
 - 날짜는 2027. 3. 9.(화)처럼 쓴다.
 - 올려 둔 파일에 없는 내용은 지어내지 말고 [확인 필요]로 남긴다.
@@ -290,10 +321,10 @@
         <h2><span class="num">05</span>더 해 보기</h2>
         <p>시간이 남거나 수업이 끝난 뒤에 해 보세요. 필수 스킬을 올려 둔 상태에서 합니다.</p>
 
-        <div class="practice" id="practice-9">
+        <div class="practice" id="practice-10">
           <div class="practice-head">
             <h4>더 해 보기 1. 공문과 민원 답변 쓰기</h4>
-            <button type="button" class="copy-btn" data-copy-target="c-p9">복사</button>
+            <button type="button" class="copy-btn" data-copy-target="c-p10">복사</button>
           </div>
           <p class="practice-goal">목표: 요청 공문 하나와 어려운 답변 하나를 씁니다.</p>
           <ol>
@@ -301,17 +332,17 @@
             <li>공문과 민원 답변을 차례로 읽습니다.</li>
             <li>대괄호로 남은 곳을 내가 채웁니다.</li>
           </ol>
-          <pre class="prompt-text" id="c-p9">두 가지를 써줘.
+          <pre class="prompt-text" id="c-p10">두 가지를 써줘.
 1) 공문 본문: 읍면동에 스마트폰 교실 수요조사 자료를 내 달라는 내용. 제출 기한은 2027. 1. 15.(금) 18:00, 붙임은 조사 서식 1부.
 2) 민원 답변: 아래 민원에 답변. 올해는 예산이 없어 바로 설치하기 어렵고, 내년 예산에 요구해 볼 계획이야.
 "우리 마을 버스 정류장에 의자가 없어 어르신들이 서서 기다립니다. 의자를 놓아 주세요."</pre>
           <p class="practice-tip"><strong>확인</strong> 공문은 날짜 마침표, 가·나·다 항목, “끝.” 표시를 봅니다. 민원 답변은 약속하지 않은 설치 날짜가 들어가지 않았는지 봅니다.</p>
         </div>
 
-        <div class="practice" id="practice-10">
+        <div class="practice" id="practice-11">
           <div class="practice-head">
             <h4>더 해 보기 2. 회의 메모 정리하기</h4>
-            <button type="button" class="copy-btn" data-copy-target="c-p10">복사</button>
+            <button type="button" class="copy-btn" data-copy-target="c-p11">복사</button>
           </div>
           <p class="practice-goal">목표: 결정된 것과 의견을 나누고 할 일을 뽑습니다.</p>
           <ol>
@@ -319,13 +350,33 @@
             <li>결정 사항에 의견이 섞이지 않았는지 봅니다.</li>
             <li>“회의록을 한글 파일로 줘”라고 이어서 부탁합니다.</li>
           </ol>
-          <pre class="prompt-text" id="c-p10">2027. 1. 5.(화) 회의 메모야. 회의록으로 정리하고 할 일은 표로 뽑아줘.
+          <pre class="prompt-text" id="c-p11">2027. 1. 5.(화) 회의 메모야. 회의록으로 정리하고 할 일은 표로 뽑아줘.
 - 스마트폰 교실은 3월 9일에 시작하기로 함
 - 김 주무관: 교재를 큰 글씨로 만들면 좋겠다
 - 장소 섭외는 이 팀장이 다음 주 금요일까지
 - 강사 모집 공고는 해야 하는데 누가 할지 안 정함
 - 간식비 이야기 나왔는데 다음 회의로 미룸</pre>
           <p class="practice-tip"><strong>확인</strong> 결정은 시작 날짜와 장소 섭외입니다. 큰 글씨 교재는 의견입니다. 다음 주 금요일은 2027. 1. 15.이고, 공고 담당은 미정으로 남아야 합니다.</p>
+        </div>
+
+        <div class="practice" id="practice-12">
+          <div class="practice-head">
+            <h4>더 해 보기 3. 안내 페이지를 아티팩트로 만들기</h4>
+            <button type="button" class="copy-btn" data-copy-target="c-p12">복사</button>
+          </div>
+          <p class="practice-goal">목표: 글이 아니라 바로 열어 보고 나눌 수 있는 결과물을 만듭니다.</p>
+          <ol>
+            <li>새 대화에 아래 내용을 붙여넣습니다.</li>
+            <li>옆에 열린 화면에서 단추를 눌러 봅니다.</li>
+            <li>“글자를 더 크게, 신청 단추를 맨 위로”처럼 말로 고칩니다.</li>
+          </ol>
+          <pre class="prompt-text" id="c-p12">스마트폰 교실(가상) 안내 웹페이지를 아티팩트로 만들어줘.
+- 일시: 2027년 3월 9일부터 매주 화요일 14시~16시
+- 대상: 만 65세 이상 주민 / 준비물: 본인 휴대폰
+- 자주 묻는 질문 세 개를 누르면 답이 펼쳐지게
+- 큰 글씨, 휴대폰에서도 보기 좋게
+개인정보를 입력받는 칸은 만들지 마.</pre>
+          <p class="practice-tip"><strong>확인</strong> 아티팩트는 공유하기 전까지 나만 볼 수 있습니다. 공유하기 전에 날짜와 장소를 다시 봅니다.</p>
         </div>
       </section>
 
@@ -363,9 +414,10 @@
           <label><input type="checkbox" data-check-id="claude2-3"><span>스킬 7종을 올리고 한글 보고서를 받아 보았다</span></label>
           <label><input type="checkbox" data-check-id="claude2-4"><span>받은 양식의 빈칸을 서식 그대로 채웠다</span></label>
           <label><input type="checkbox" data-check-id="claude2-5"><span>엑셀 취합 결과를 원본과 맞춰 보았다</span></label>
-          <label><input type="checkbox" data-check-id="claude2-6"><span>안내 페이지를 아티팩트로 만들었다</span></label>
-          <label><input type="checkbox" data-check-id="claude2-7"><span>프로젝트에 지침을 넣어 보았다</span></label>
-          <label><input type="checkbox" data-check-id="claude2-8"><span>내일 해 볼 일 하나를 정했다</span></label>
+          <label><input type="checkbox" data-check-id="claude2-6"><span>아티팩트로 체크리스트와 계산기를 만들었다</span></label>
+          <label><input type="checkbox" data-check-id="claude2-7"><span>계산기를 답을 아는 문제로 검사해 보았다</span></label>
+          <label><input type="checkbox" data-check-id="claude2-8"><span>프로젝트에 지침을 넣어 보았다</span></label>
+          <label><input type="checkbox" data-check-id="claude2-9"><span>내일 해 볼 일 하나를 정했다</span></label>
         </div>
       </section>
 
@@ -377,8 +429,9 @@
           <li><strong>실습 3에서 막히면</strong> 스킬을 하나씩 올리게 하고, 끝까지 안 되는 분은 강사 화면으로 따라가게 합니다.</li>
           <li><strong>한글 파일</strong>은 만드는 데 몇 분 걸릴 수 있습니다. 기다리는 동안 다음 실습 파일을 받게 합니다.</li>
           <li><strong>실습 6</strong>은 정답 다섯 가지를 먼저 보여 주지 말고 몇 개 찾았는지 물어봅니다.</li>
+          <li><strong>실습 8</strong>은 계산기를 만드는 것보다 확인 문제로 검사하는 데 시간을 씁니다. 금액 기준을 적어 주지 않고 시키면 틀린 금액이 나올 수 있다는 점을 함께 보여 줍니다.</li>
           <li><strong>커넥터</strong>는 강사 개인 계정으로 짧게 시연만 합니다. 화면에 개인 메일이 보이지 않게 연습용 캘린더를 씁니다. 업무 계정은 연결하지 않습니다.</li>
-          <li><strong>시간이 모자라면</strong> 실습 2와 8을 강사 시연으로 바꿉니다. 실습 3과 4는 꼭 합니다.</li>
+          <li><strong>시간이 모자라면</strong> 실습 2와 9를 강사 시연으로 바꿉니다. 실습 3과 4는 꼭 합니다.</li>
         </ul>
       </section>
     </div>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>문경시 출장여비 계산기</title>
+<meta name="claude:search" content="문경시 지방공무원의 국내 출장여비를 어림하는 계산기. 관내와 관외를 고르고 시간, 일수, 숙박비, 공용차량 여부를 넣으면 항목별 금액과 근거 조문이 나온다. 여비 정산, 출장비 계산.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a2b);--ink:light-dark(#12233a,#eef3f9);--soft:light-dark(#4d5c70,#a9b8cb);--line:light-dark(#d5dce5,#2c3d54);--field:light-dark(#fff,#16263b);--main:light-dark(#16416f,#8fc1f5);--on:light-dark(#fff,#0b1828);--band:light-dark(#16416f,#132f50);--mark:light-dark(#ffe27a,#ffd34d);--ok:light-dark(#0b6b4a,#6fdcb0);--bad:light-dark(#a8321f,#ffa596)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--band);color:#fff;padding-block:28px 30px}
+h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:#cfe0f3}
+h2{font-size:20px;margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:46px;padding:9px 12px;background:var(--field);border:1px solid var(--soft);border-radius:8px}
+button{min-height:46px;padding:9px 16px;border:1px solid var(--main);border-radius:8px;background:transparent;color:var(--main);font-weight:700;cursor:pointer}
+button.go{background:var(--main);color:var(--on)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding-block:28px 24px}
+fieldset{border:0;margin:0 0 20px;padding:0}legend,.f>span{display:block;font-weight:700;margin-bottom:6px;padding:0}
+.f{display:block;margin-bottom:18px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{flex:1 1 130px;position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 10px;border:1px solid var(--soft);border-radius:8px;font-weight:600}
+.seg input:checked+span{background:var(--main);border-color:var(--main);color:var(--on)}.seg input:focus-visible+span{outline:3px solid var(--mark);outline-offset:2px}
+.slip{background:var(--field);border:1px solid var(--line);border-top:10px solid var(--mark);border-radius:4px;padding:22px 22px 18px;align-self:start;position:sticky;top:16px}
+#total{font-size:clamp(38px,8vw,54px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#rows{margin:16px 0;padding:0;list-style:none}#rows li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+#rows b:last-of-type{font-variant-numeric:tabular-nums}#rows small{grid-column:1/-1;color:var(--soft);font-size:14px}
+#warn{margin:0;padding-left:18px;color:var(--bad);font-size:15px}
+.basis{border-top:1px solid var(--line);padding-block:26px 48px}.basis li{margin-bottom:8px}.basis a{color:var(--main)}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:20px}.slip{position:static}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>문경시 출장여비 계산기</h1><p>국내 출장 · 여비 규정 제2호에 해당하는 공무원 기준 · 참고용</p></div></header>
+<main class="w">
+<form id="form">
+<fieldset><legend>어디로 가나요?</legend><div class="seg">
+<label><input type="radio" name="kind" id="k-in" value="in"><span>관내 (문경시 안, 또는 12km 미만)</span></label>
+<label><input type="radio" name="kind" id="k-out" value="out" checked><span>관외 (그 밖의 국내)</span></label></div></fieldset>
+<div id="inbox" hidden>
+<div class="two"><label class="f"><span>출장 시간</span><input id="hours" type="number" min="0" max="24" step="0.5" value="5" inputmode="decimal"></label>
+<label class="f"><span>같은 날 이미 받은 관내 여비(원)</span><input id="already" type="number" min="0" step="1000" value="0" inputmode="numeric"></label></div>
+<fieldset><legend>왕복 2km 이내인가요?</legend><div class="seg"><label><input type="radio" name="near" id="n-no" value="no" checked><span>아니요</span></label><label><input type="radio" name="near" id="n-yes" value="yes"><span>예 (실비로 지급)</span></label></div></fieldset>
+<label class="f" id="nearbox" hidden><span>영수증으로 확인되는 실비(원)</span><input id="real" type="number" min="0" step="100" value="0" inputmode="numeric"></label>
+</div>
+<div id="outbox">
+<div class="two"><label class="f"><span>출장 일수</span><input id="days" type="number" min="1" max="60" value="2" inputmode="numeric"></label>
+<label class="f"><span>운임 합계(원)</span><input id="fare" type="number" min="0" step="100" value="60000" inputmode="numeric"></label></div>
+<fieldset><legend>숙박한 밤 수</legend><div class="two">
+<label class="f"><span>서울</span><input id="seoul" type="number" min="0" value="1" inputmode="numeric"></label>
+<label class="f"><span>광역시</span><input id="metro" type="number" min="0" value="0" inputmode="numeric"></label>
+<label class="f"><span>그 밖의 지역</span><input id="other" type="number" min="0" value="0" inputmode="numeric"></label>
+<label class="f"><span>실제 낸 숙박비 합계(원)</span><input id="lodge" type="number" min="0" step="1000" value="95000" inputmode="numeric"></label></div></fieldset>
+<label class="f"><span>줄일 금액(원, 식사 제공 등)</span><input id="cut" type="number" min="0" step="100" value="0" inputmode="numeric"></label>
+</div>
+<fieldset><legend>차량</legend><div class="seg">
+<label><input type="radio" name="car" id="c-no" value="no" checked><span>대중교통·자가용</span></label>
+<label><input type="radio" name="car" id="c-pub" value="pub"><span>공용차량</span></label>
+<label><input type="radio" name="car" id="c-own" value="own"><span>전용차량 배정자</span></label></div></fieldset>
+</form>
+<section class="slip" aria-live="polite"><div>예상 여비</div><div id="total"></div><ul id="rows"></ul><ul id="warn"></ul></section>
+</main>
+<section class="w basis"><h2>계산 근거</h2><ul>
+<li><a href="https://www.law.go.kr/자치법규/문경시지방공무원여비조례">문경시 지방공무원 여비조례</a> 제6조. 조례에 따로 정한 것 말고는 국가 「공무원 여비 규정」을 따릅니다. (제1574호, 2023. 5. 19. 시행)</li>
+<li><a href="https://www.law.go.kr/법령/공무원여비규정">공무원 여비 규정</a> 제16조·별표 2. 일비 25,000원, 식비 25,000원(1일), 숙박비 상한 서울 100,000원, 광역시 80,000원, 그 밖 70,000원(1박).</li>
+<li>공무원 여비 규정 제18조. 관내는 4시간 이상 20,000원, 4시간 미만 10,000원이고 공용차량을 쓰면 10,000원을 줄입니다.</li>
+<li>조례 제6조 제4호의2. 왕복 2km 이내 관내 출장은 실비로 줍니다.</li></ul>
+<p class="note">2026. 12. 29.에 확인한 기준입니다. 시장, 상시출장(월액여비), 국외 출장, 숙박비 추가 지급, 자가용 연료비 계산은 다루지 않습니다. 실제 지급액은 회계 담당자에게 확인하세요.</p></section>
+<script>
+{
+// 금액 기준: 법령이 바뀌면 여기만 고친다
+const R={daily:25000,meal:25000,seoul:100000,metro:80000,other:70000,long:20000,short:10000,carCut:10000};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+function calc(v){
+  const rows=[],warn=[];
+  if(v.kind==='in'){
+    if(v.car==='own'){rows.push(['관내 여비',0,'전용차량 배정자에게는 지급하지 않음']);return{total:0,rows,warn}}
+    const cap=v.hours>=4?R.long:R.short;
+    let pay;
+    if(v.near==='yes'){pay=Math.min(v.real,cap);rows.push(['근거리 실비',pay,'영수증 금액, 최대 '+won(cap)]);
+      if(v.car==='pub')warn.push('공용차량을 쓴 근거리 출장은 운임이 없습니다. 실비에 운임을 넣지 마세요.')}
+    else{pay=cap;rows.push(['관내 여비',cap,v.hours>=4?'4시간 이상':'4시간 미만']);
+      if(v.car==='pub'){pay-=R.carCut;rows.push(['공용차량 감액',-R.carCut,'제18조'])}}
+    const left=Math.max(0,R.long-v.already);
+    if(pay>left){rows.push(['하루 합산 한도 조정',left-pay,'같은 날 관내 여비는 합해서 '+won(R.long)+'까지로 계산']);pay=left}
+    return{total:pay,rows,warn}
+  }
+  const nights=v.seoul+v.metro+v.other,cap=v.seoul*R.seoul+v.metro*R.metro+v.other*R.other;
+  const half=v.car!=='no',daily=v.days*R.daily/(half?2:1),meal=v.days*R.meal,lodge=Math.min(v.lodge,cap);
+  rows.push(['운임',v.fare,'영수증 금액'],['일비',daily,v.days+'일'+(half?', 공용차량이라 절반':'')],['식비',meal,v.days+'일'],['숙박비',lodge,nights?nights+'박, 상한 '+won(cap):'숙박 없음']);
+  if(v.cut)rows.push(['줄인 금액',-v.cut,'직접 넣은 값']);
+  if(v.lodge>cap)warn.push(nights?'숙박비가 상한보다 '+won(v.lodge-cap)+' 많습니다. 부득이한 사유가 있으면 상한의 30% 안에서 추가 지급이 될 수 있으니 담당자에게 확인하세요.':'숙박비를 넣었지만 밤 수가 0입니다.');
+  if(nights>=v.days)warn.push('밤 수가 출장 일수와 같거나 많습니다. 다시 확인하세요.');
+  if(v.days>15)warn.push('같은 곳에 15일 넘게 머물면 일비가 줄어듭니다(제17조). 여기에는 반영되지 않았습니다.');
+  if(half&&v.fare)warn.push('공용차량을 썼는데 운임이 있습니다. 중복이 아닌지 확인하세요.');
+  return{total:Math.max(0,v.fare+daily+meal+lodge-v.cut),rows,warn}
+}
+globalThis.calc=calc;
+const $=id=>document.getElementById(id),pick=n=>document.querySelector('[name='+n+']:checked').value,num=id=>Math.max(0,+$(id).value||0);
+function draw(){
+  const v={kind:pick('kind'),near:pick('near'),car:pick('car')};
+  for(const k of ['hours','already','real','days','fare','seoul','metro','other','lodge','cut'])v[k]=num(k);
+  $('inbox').hidden=v.kind!=='in';$('outbox').hidden=v.kind==='in';$('nearbox').hidden=v.near!=='yes';
+  const r=calc(v);
+  $('total').textContent=won(r.total);
+  $('rows').innerHTML=r.rows.map(([a,b,c])=>'<li><b>'+a+'</b><b>'+won(b)+'</b><small>'+c+'</small></li>').join('');
+  $('warn').innerHTML=r.warn.map(t=>'<li>'+t+'</li>').join('');
+}
+$('form').addEventListener('input',draw);$('form').addEventListener('submit',e=>e.preventDefault());
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={};document.querySelectorAll('input').forEach(e=>was[e.id]=v(e));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(was).filter(i=>v($(i))!==was[i]).map(i=>[i,v($(i))])}))},true);h?.ready(d=>d._?.forEach(([i,b])=>{const e=$(i);if(!e||v(e)===b)return;if(b===!!b){if(b)e.click()}else{e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}}))</script>
+</body>
+</html>

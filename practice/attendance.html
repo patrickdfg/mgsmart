@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>행사 참석자 체크리스트</title>
+<meta name="claude:search" content="행사 접수대에서 참석자를 확인하는 체크리스트. 명단을 붙여 넣고 이름을 눌러 참석을 표시하면 참석 인원과 시각이 바로 나온다. 이름 검색, 안 온 사람만 보기, 현장 접수, 결과 복사가 된다. 출석부, 접수 명단.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a2b);--ink:light-dark(#12233a,#eef3f9);--soft:light-dark(#4d5c70,#a9b8cb);--line:light-dark(#d5dce5,#2c3d54);--field:light-dark(#fff,#16263b);--main:light-dark(#16416f,#8fc1f5);--on:light-dark(#fff,#0b1828);--band:light-dark(#16416f,#132f50);--mark:light-dark(#ffe27a,#ffd34d);--ok:light-dark(#0b6b4a,#6fdcb0);--bad:light-dark(#a8321f,#ffa596)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.w{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--band);color:#fff;padding-block:28px 30px}
+h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:#cfe0f3}
+h2{font-size:20px;margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:46px;padding:9px 12px;background:var(--field);border:1px solid var(--soft);border-radius:8px}
+button{min-height:46px;padding:9px 16px;border:1px solid var(--main);border-radius:8px;background:transparent;color:var(--main);font-weight:700;cursor:pointer}
+button.go{background:var(--main);color:var(--on)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.sum{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#count{font-size:clamp(52px,12vw,92px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#count small{font-size:.42em;font-weight:600;color:#cfe0f3}
+#bar{height:12px;border-radius:6px;background:#ffffff33;margin-top:18px;overflow:hidden}#bar i{display:block;height:100%;background:#ffe27a;width:0;transition:width .25s}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;padding-block:18px 10px;position:sticky;top:0;background:var(--bg);z-index:1}
+.tools button[aria-pressed=true]{background:var(--main);color:var(--on)}
+#list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#list label{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;min-height:60px;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+#list input{width:26px;height:26px;accent-color:var(--main);margin:0}
+#list b{font-size:18px}#list span span{color:var(--soft);margin-left:8px}
+#list time{color:var(--ok);font-weight:700;font-variant-numeric:tabular-nums}
+#list .in{background:color-mix(in srgb,var(--mark) 22%,transparent)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding-block:32px 48px}
+.pair>*{align-self:start}form{display:grid;gap:10px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:640px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="sum"><div><h1>행사 참석자 체크리스트</h1><p>이름을 누르면 참석으로 표시됩니다.</p></div>
+<div id="count" aria-live="polite"></div></div>
+<div id="bar"><i></i></div>
+</div></header>
+<main class="w">
+<div class="tools"><input id="find" type="search" placeholder="이름이나 소속 찾기" aria-label="이름이나 소속 찾기"><button id="rest" aria-pressed="false">안 온 사람만</button></div>
+<ul id="list"></ul>
+<p id="none" class="note" hidden>해당하는 사람이 없습니다.</p>
+<div class="pair">
+<section><h2>현장 접수</h2><form id="walk"><input id="wname" placeholder="이름" aria-label="이름" required><input id="worg" placeholder="소속" aria-label="소속"><button class="go">참석으로 추가</button></form>
+<h2 style="margin-top:28px">결과</h2><button id="copy">명단 복사 (엑셀에 붙여넣기)</button><p id="msg" class="note" role="status"></p></section>
+<section><h2>명단 바꾸기</h2><textarea id="paste" rows="6" aria-label="새 명단" placeholder="한 줄에 한 명씩&#10;이름, 소속"></textarea>
+<div class="row"><button id="load" class="go">이 명단으로 시작</button><button id="wipe">모두 지우기</button></div>
+<p class="note">엑셀에서 이름과 소속 두 칸을 복사해 그대로 붙여도 됩니다. 처음 보이는 명단은 가상 인물입니다. 표시한 내용은 이 브라우저에만 저장되니, 행사가 끝나면 모두 지우세요. 전화번호나 생년월일은 넣지 마세요.</p></section>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='attendance-v1';
+const sample=[['김가람','가나동'],['이나래','다라동'],['박다온','마바면'],['최라온','가나동'],['정마루','사아읍'],['강바다','마바면'],['조사랑','다라동'],['윤아람','사아읍']].map(([name,org])=>({name,org,at:''}));
+let people=sample,onlyRest=false,armed='';
+try{people=JSON.parse(localStorage.getItem(KEY))||sample}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(people))}catch{}};
+const now=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
+function draw(){
+  const came=people.filter(p=>p.at).length,q=$('find').value.trim();
+  $('count').innerHTML=came+'<small> / '+people.length+'명</small>';
+  $('bar').firstChild.style.width=(people.length?came/people.length*100:0)+'%';
+  $('list').replaceChildren(...people.map((p,i)=>{
+    if((onlyRest&&p.at)||!(p.name+' '+p.org).includes(q))return '';
+    const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),b=document.createElement('b'),o=document.createElement('span'),t=document.createElement('time');
+    c.type='checkbox';c.id='p'+i;c.checked=!!p.at;c.onchange=()=>{p.at=c.checked?now():'';save();draw();$('p'+i)?.focus()};
+    b.textContent=p.name;o.textContent=p.org;t.textContent=p.at;s.append(b,o);l.append(c,s,t);l.className=p.at?'in':'';li.append(l);return li}).filter(Boolean));
+  $('none').hidden=$('list').children.length>0;
+}
+function twice(btn,text,run){ // 한 번 더 눌러야 실행한다
+  if(armed!==btn.id){armed=btn.id;const old=btn.textContent;btn.textContent=text;setTimeout(()=>{armed='';btn.textContent=old},3000);return}
+  run();
+}
+$('find').oninput=draw;
+$('rest').onclick=e=>{onlyRest=!onlyRest;e.target.setAttribute('aria-pressed',onlyRest);draw()};
+$('walk').onsubmit=e=>{e.preventDefault();people.push({name:$('wname').value.trim(),org:$('worg').value.trim(),at:now()});e.target.reset();save();draw();$('wname').focus()};
+$('load').onclick=()=>{
+  const rows=$('paste').value.split('\n').map(r=>r.split(/[,\t]/).map(s=>s.trim())).filter(r=>r[0]).map(([name,org=''])=>({name,org,at:''}));
+  if(!rows.length){$('paste').focus();return}
+  twice($('load'),'지금 표시를 지우고 바꿀까요?',()=>{people=rows;$('paste').value='';save();draw()})};
+$('wipe').onclick=()=>twice($('wipe'),'한 번 더 누르면 지웁니다',()=>{people=[];save();draw()});
+$('copy').onclick=async()=>{
+  const text='이름\t소속\t참석\t시각\n'+people.map(p=>[p.name,p.org,p.at?'참석':'불참',p.at].join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='복사했습니다. 엑셀에 붙여넣으세요.'}
+  catch{$('paste').value=text;$('paste').select();$('msg').textContent='자동 복사가 막혀 오른쪽 칸에 적어 두었습니다. 직접 복사하세요.'}};
+draw();
+}
+</script>
+</body>
+</html>
