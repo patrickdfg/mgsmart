@@ -27,11 +27,11 @@
 | `terms.html` | 바이브코딩 용어 — 일하는 순서 5단계, AI·웹·GitHub·보안 용어 표 |
 | `connect.html` | 실전 ②·③ — 말로 만든 웹 도구를 GitHub Pages로 올리기, Codex 시연, ChatGPT 플러그인 연결과 권한 설정, 공무원 보안 수칙 |
 | `lesson.html` | 바이브 코딩 1차시 상세 교안·워크북 — 개념, 도구 세팅(5분 압축), R-C-T, 실전 실습 0~5, 검수 3원칙·보안 수칙, FAQ, 셀프 체크리스트, 8주 실무 자동화 커리큘럼, 강사 진행 메모 |
-| `claude.html` | Claude 수업 교안·워크북(120분) — 수업 흐름, 스킬 설명, 실습 1~6, FAQ, 체크리스트, 강사 진행 메모 |
-| `claude-slides.html` | Claude 수업 발표 슬라이드 16장 — 조작 방법은 `slides.html`과 같음 |
+| `claude.html` | **2차 수업 「클로드를 활용한 AI 작업」** 교안·워크북(120분) — 수업 흐름, 기능 지도, 실습 1~8, 더 해 보기, FAQ, 체크리스트, 강사 진행 메모 |
+| `claude-slides.html` | 2차 수업 발표 슬라이드 18장 — 조작 방법은 `slides.html`과 같음 |
 | `skills.html` · `skills/` | 공무원 필수 스킬 7종 받기 — 설치 방법, 묶음 ZIP과 개별 ZIP |
-| `practice/` | Claude 수업 연습 파일 — 빈 신청서(hwp), 수요조사 엑셀 3개(ZIP). 내용은 모두 가상 |
-| `qr-claude.svg` · `qr-skills.svg` · `qr-skills-zip.svg` | Claude 교안, 스킬 페이지, 스킬 ZIP 바로 받기 QR |
+| `practice/` | 2차 수업 연습 파일 — 빈 신청서(hwp), 수요조사 엑셀 3개(ZIP). 내용은 모두 가상 |
+| `qr-claude.svg` · `qr-skills.svg` · `qr-skills-zip.svg` | 2차 교안, 스킬 페이지, 스킬 ZIP 바로 받기 QR |
 | `styles.css` | 공통 스타일(흰 배경·짙은 네이비·차분한 딥그린의 밝은 공공기관 에디토리얼 톤, 반응형, 인쇄 스타일) |
 | `app.js` | 복사 버튼, 교안 체크리스트(로컬 저장), 전체화면·iframe 로더 도우미 |
 | `onepage.js` | 한 페이지 통합 전용 — 섹션 내비 스크롤스파이, 슬라이드(발표) 보기 전환·키보드(←/→/F/Esc)·전체화면, 교안 접기/펼치기 도우미 (외부 전송 없음) |

@@ -9,6 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316324f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%EB%AC%B8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="styles.css">
+<style>
+.class-pick { padding: 28px 0 0; }
+.class-pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.class-pick .tool-badge { align-self: flex-start; }
+.class-pick h2 { margin: 2px 0 0; font-size: 21px; line-height: 1.35; letter-spacing: -0.02em; }
+.class-pick p { font-size: 15px; }
+@media (max-width: 640px) { .class-pick-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body id="top" class="onepage">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -23,7 +31,7 @@
       </span>
     </a>
     <div class="header-tools">
-      <a class="header-tool-link" href="claude.html">Claude 수업</a>
+      <a class="header-tool-link" href="claude.html">2차 Claude 수업</a>
       <a class="header-tool-link" href="skills.html">필수 스킬</a>
       <a class="header-tool-link" href="portal.html" title="기존 개별 페이지로 보기 (portal.html)"><span class="tool-long">개별 페이지로 보기</span><span class="tool-short">개별 페이지</span></a>
     </div>
@@ -47,12 +55,30 @@
 
 <main id="main">
   <section class="op-section" id="overview" aria-label="수업 개요">
+  <!-- 수업 고르기 -->
+  <section class="class-pick" aria-label="수업 고르기">
+    <div class="wrap class-pick-grid">
+      <a class="tool-card" href="#timeline">
+        <span class="tool-badge">1차 수업</span>
+        <h2>바이브 코딩 첫걸음</h2>
+        <p>ChatGPT로 업무 도구를 만들고 GitHub에 올리기</p>
+        <span class="tool-link">이 페이지에서 보기 ↓</span>
+      </a>
+      <a class="tool-card is-first" href="claude.html">
+        <span class="tool-badge">2차 수업</span>
+        <h2>클로드를 활용한 AI 작업</h2>
+        <p>대화, 검색, 스킬, 한글 파일, 엑셀, 아티팩트, 프로젝트 한 바퀴</p>
+        <span class="tool-link">2차 교안·워크북 열기 →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- 히어로 -->
   <section class="hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">2026. 12. 21. 월 · 문경시청 정보화교육장</p>
+          <p class="eyebrow">1차 수업 · 2026. 12. 21. 월 · 문경시청 정보화교육장</p>
           <h1 class="hero-title">말로 만드는 업무 도구,<br><em>바이브 코딩</em> 첫걸음</h1>
           <p class="hero-lead">
             코딩 문법은 몰라도 괜찮습니다. 내일 출근해서 바로 써먹을 수 있도록
