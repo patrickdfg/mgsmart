@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공무원 필수 스킬 7종 받기 | 문경시청 공무원 AI·디지털 교육</title>
+<meta name="description" content="한글 파일, 공문, 보고서, 보도자료, 민원 답변, 회의록, 엑셀 취합. Claude에 올려 쓰는 스킬 묶음입니다.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316324f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%EB%AC%B8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.sk-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.sk-qrs { display: flex; gap: 20px; }
+.sk-qrs figure { margin: 0; text-align: center; }
+.sk-qrs img { display: block; width: 190px; height: 190px; border: 1px solid var(--line); border-radius: 12px; }
+.sk-qrs figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.sk-steps { margin: 0; padding: 26px 30px 26px 52px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.sk-steps li { padding: 6px 0 6px 4px; }
+.sk-steps li::marker { font-weight: 800; color: var(--navy); }
+.sk-steps + p { font-size: 14.5px; color: var(--ink-2); max-width: 74ch; }
+.tool-card .say { flex: none; color: var(--ink); font-weight: 600; }
+.sk-list { margin: 0; padding-left: 20px; color: var(--ink-2); }
+.sk-list li { padding: 4px 0; }
+@media (max-width: 960px) { .sk-hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .sk-hero { padding: 28px 22px; } .sk-qrs { gap: 12px; } .sk-qrs figure { flex: 1; min-width: 0; } .sk-qrs img { width: 100%; height: auto; } .sk-steps { padding: 18px 18px 18px 38px; } }
+@media print { .site-header, .site-footer, .btn-row, #list, #care { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">문</span>
+      <span class="brand-text">
+        <span class="brand-org">경상북도 AI·디지털배움터</span>
+        <span class="brand-name">문경시청 공무원 AI·디지털 교육</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="index.html">수업 안내</a>
+      <a href="claude.html">교안·워크북</a>
+      <a href="claude-slides.html">슬라이드 보기</a>
+      <a href="skills.html" class="is-active">필수 스킬</a>
+      <a href="privacy.html">개인정보 변환기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid sk-hero">
+        <div>
+          <h1 class="hero-title">공무원 필수 스킬 7종</h1>
+          <p class="hero-lead">Claude에 한 번 올려 두면 한글 파일, 공문, 보고서, 민원 답변을 평소 말로 맡길 수 있습니다.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="skills/gongmuwon-pilsu.zip" download>7종 한 번에 받기 (ZIP, 8MB)</a>
+            <a class="btn btn-outline" href="#install">설치 방법</a>
+          </div>
+          <p class="hero-note">받은 ZIP은 압축을 풀지 말고 그대로 올립니다.</p>
+        </div>
+        <div class="sk-qrs">
+          <figure><img src="qr-skills.svg" alt="이 페이지 주소 QR 코드"><figcaption>이 페이지 열기</figcaption></figure>
+          <figure><img src="qr-skills-zip.svg" alt="스킬 묶음 ZIP 내려받기 QR 코드"><figcaption>ZIP 바로 받기</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title">설치 방법</h2>
+      <p class="section-desc">컴퓨터 브라우저에서 하는 것이 가장 쉽습니다.</p></div>
+      <ol class="sk-steps">
+        <li>위 단추로 ZIP 파일을 받습니다.</li>
+        <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>에 로그인하고 <strong>설정(Settings) → 기능(Capabilities)</strong>에서 <strong>코드 실행 및 파일 생성(Code execution and file creation)</strong>을 켭니다.</li>
+        <li><a href="https://claude.ai/plugins" target="_blank" rel="noopener">claude.ai/plugins</a>를 엽니다. 왼쪽 메뉴의 <strong>플러그인(Plugins)</strong>과 같은 곳입니다.</li>
+        <li><strong>추가(Add) → 플러그인 업로드(Upload plugin)</strong>를 누르고 받은 ZIP을 고릅니다.</li>
+        <li>새 대화를 열고 “어떤 한글 파일이든 하나 만들어 줘”라고 말해 봅니다. 한글 파일이 나오면 끝입니다.</li>
+      </ol>
+      <p>메뉴 이름은 화면 언어와 버전에 따라 조금 다를 수 있습니다. 묶음이 올라가지 않으면 아래에서 필요한 스킬만 하나씩 받아 같은 방법으로 올립니다. 휴대폰으로 QR을 찍었다면 받은 파일이나 이 페이지 주소를 컴퓨터로 보내 설치하세요. 설치한 뒤에는 같은 계정의 휴대폰에서도 쓸 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section" id="list">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title">들어 있는 스킬</h2>
+      <p class="section-desc">따옴표 안의 말처럼 부탁하면 됩니다. 스킬 이름은 외우지 않아도 됩니다.</p></div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">1</span></div>
+          <h3>한글 파일 작업</h3>
+          <p>hwp·hwpx 읽기, 새로 만들기, 양식 빈칸 채우기, 서로 바꾸기</p>
+          <p class="say">“이 양식에 우리 과 내용 채워서 한글 파일로 줘”</p>
+          <a class="tool-link" href="skills/hangeul-file.zip" download>이것만 받기</a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">2</span></div>
+          <h3>공문·기안문</h3>
+          <p>항목 기호, 날짜, 금액, 붙임, 끝 표시를 맞춘 공문 본문</p>
+          <p class="say">“읍면동에 자료 제출 요청하는 공문 써줘. 기한은 3월 13일 18시”</p>
+          <a class="tool-link" href="skills/gongmun-gian.zip" download>이것만 받기</a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">3</span></div>
+          <h3>개조식 보고서</h3>
+          <p>추진계획, 결과보고, 검토보고를 1쪽 개조식으로</p>
+          <p class="say">“이 메모로 1페이지 추진계획 만들어서 한글로 줘”</p>
+          <a class="tool-link" href="skills/bogoseo-gaejosik.zip" download>이것만 받기</a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">4</span></div>
+          <h3>보도자료</h3>
+          <p>제목 세 가지와 본문. 없는 인용문은 만들지 않음</p>
+          <p class="say">“이 행사 계획서로 보도자료 써줘”</p>
+          <a class="tool-link" href="skills/bodo-jaryo.zip" download>이것만 받기</a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">5</span></div>
+          <h3>민원 답변</h3>
+          <p>요지 정리, 답변 초안, 보내기 전 확인 목록</p>
+          <p class="say">“이 민원에 답변 써줘. 올해는 예산이 없어 어려워”</p>
+          <a class="tool-link" href="skills/minwon-dapbyeon.zip" download>이것만 받기</a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">6</span></div>
+          <h3>회의록 정리</h3>
+          <p>결정 사항과 의견을 나누고 할 일을 표로</p>
+          <p class="say">“이 녹취록 회의록으로 정리하고 할 일만 따로 뽑아줘”</p>
+          <a class="tool-link" href="skills/hoeuirok-jeongri.zip" download>이것만 받기</a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-top"><span class="tool-index">7</span></div>
+          <h3>엑셀 취합</h3>
+          <p>여러 부서 파일을 합치고 빠진 곳과 틀린 값을 표시</p>
+          <p class="say">“이 파일들 하나로 합치고 이상한 값 찾아줘”</p>
+          <a class="tool-link" href="skills/excel-chwihap.zip" download>이것만 받기</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="care">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title">쓰기 전에</h2></div>
+      <ul class="sk-list">
+        <li>비공개 문서와 개인정보는 올리지 않습니다. 소속 기관의 AI 사용 지침을 먼저 따릅니다.</li>
+        <li>이름과 연락처가 있는 글은 <a href="privacy.html">개인정보 변환기</a>로 가린 뒤 올립니다.</li>
+        <li>숫자, 날짜, 법 조항은 담당자가 원문과 맞춰 봅니다.</li>
+        <li>만든 한글 파일은 제출 전에 한컴오피스에서 한 번 열어 봅니다.</li>
+        <li>암호나 배포용(DRM) 문서는 열리지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><span class="footer-brand">문경시청 공무원 AI·디지털 교육</span> · 경상북도 AI·디지털배움터 · 필수 스킬</div>
+    <div class="footer-links">
+      <a href="index.html">수업 안내</a>
+      <a href="privacy.html">개인정보 변환기</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
